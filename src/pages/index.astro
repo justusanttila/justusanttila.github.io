@@ -25,11 +25,18 @@ const hasShowreel = Boolean(showreel.id);
   <!-- HERO -->
   <section class="hero">
     <script is:inline>
-      // Mark the hero for the intro before anything paints (skipped for reduced motion).
-      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        document.currentScript.parentElement.setAttribute('data-intro', '');
-        document.documentElement.classList.add('intro-running'); // hides the top menu until the name lands
-      }
+      // Mark the hero for the intro before anything paints. The intro plays once per
+      // visit (session); coming back to the home page shows the finished hero at once.
+      (function () {
+        var hero = document.currentScript.parentElement;
+        var seen = false;
+        try { seen = sessionStorage.getItem('introSeen') === '1'; sessionStorage.setItem('introSeen', '1'); } catch (e) {}
+        if (seen) { hero.setAttribute('data-seen', ''); return; }
+        if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          hero.setAttribute('data-intro', '');
+          document.documentElement.classList.add('intro-running'); // hides the top menu until the name lands
+        }
+      })();
     </script>
     <video class="hero-bg" autoplay loop muted playsinline preload="auto"
            poster="/img/kansivideo.jpg" aria-hidden="true">
@@ -79,7 +86,7 @@ const hasShowreel = Boolean(showreel.id);
         var v = wrap.querySelector('video');
         var ua = navigator.userAgent;
         var webkitOnly = /AppleWebKit/.test(ua) && !/Chrome|Chromium|Edg|OPR|Android/.test(ua);
-        var useVideo = !webkitOnly && !!v.canPlayType('video/webm; codecs="vp9"');
+        var useVideo = !webkitOnly && !!v.canPlayType('video/webm; codecs="vp9"') && !hero.hasAttribute('data-seen');
         var intro = hero.hasAttribute('data-intro');
         var done = false;
 
@@ -303,6 +310,10 @@ const hasShowreel = Boolean(showreel.id);
   .hero-bg { transition: filter 0.85s ease-in-out; }
   .hero-scroll { transition: opacity 1s ease; }
   .hero-sig.use-video .sig-svg { display: none; }
+  /* Returning to the home page in the same visit: no intro, everything in place */
+  .hero[data-seen] .sig-svg,
+  .hero[data-seen] .hero-in { animation: none; clip-path: none; opacity: 1; transform: none; }
+  .hero[data-seen] .hero-bg { animation: none; }
   @keyframes sigWrite { to { clip-path: inset(0 0 0 0); } }
   .hero-title {
     max-width: 13ch;
