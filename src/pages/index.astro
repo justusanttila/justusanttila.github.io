@@ -68,8 +68,8 @@ const hasShowreel = Boolean(showreel.id);
        * Intro: the name writes itself large in the middle of the screen, then glides
        * to its place in the hero and the rest of the text is revealed. Scrolling
        * skips ahead: the name moves into place while it is still being written.
-       * The writing is a transparent 60 fps WebM (original sped up 1.3x with
-       * blended in-between frames); Safari can't show WebM transparency,
+       * The writing is a transparent 60 fps WebM (re-timed from the 30 fps original:
+       * slower first strokes, then faster, with blended in-between frames); Safari can't show WebM transparency,
        * so it gets the SVG signature with a wipe-in instead.
        */
       (function () {
@@ -119,13 +119,9 @@ const hasShowreel = Boolean(showreel.id);
         }
 
         if (useVideo) {
-          // Start gliding a moment before the writing ends, so the two overlap.
-          var LEAD = 0.3; // seconds of real time before the end
-          v.addEventListener('timeupdate', function () {
-            var dur = isFinite(v.duration) ? v.duration : 2.47;
-            if ((dur - v.currentTime) / v.playbackRate <= LEAD) finish();
-          });
-          v.addEventListener('ended', finish);
+          // Hold the finished name for a moment before it moves into place.
+          var HOLD = 350; // ms
+          v.addEventListener('ended', function () { setTimeout(finish, HOLD); });
           setTimeout(finish, 4500); // in case the video stalls
         } else {
           setTimeout(finish, 1500); // after the SVG wipe
