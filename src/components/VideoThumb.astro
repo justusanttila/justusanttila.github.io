@@ -90,14 +90,14 @@ const src = poster ?? (platform === 'youtube' ? await bestThumb(id) : '');
     z-index: 1;
     width: 52px;
     height: 52px;
-    border-radius: 50%;
+    border-radius: var(--btn-radius);
     display: grid;
     place-items: center;
     background: rgba(255,255,255,0.92);
     color: #0a0a0a;
     transition: transform 0.5s var(--ease), background 0.3s;
   }
-  .vthumb-media:hover .vthumb-play { transform: scale(1.1); background: var(--accent); }
+  .vthumb-media:hover .vthumb-play { transform: scale(1.06); background: var(--cta); }
   .large .vthumb-play { width: 64px; height: 64px; left: 1.25rem; bottom: 1.25rem; }
 
   .vthumb-label {

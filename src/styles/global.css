@@ -8,13 +8,16 @@
   --text:        #f2f0ec;
   --text-muted:  #a3a09a;
   --text-dim:    #6f6c67;
-  /* Highlight colour: change these four together */
-  --accent:      #ff6b35;
-  --accent-rgb:  255, 107, 53;
-  --accent-hover:#ff8457;
-  --on-accent:   #0a0a0a;   /* text on accent-coloured buttons */
-  --accent-soft: rgba(var(--accent-rgb), 0.14);
-  --link:        var(--accent);
+  /* Details (labels, lines, icons): monochrome */
+  --accent:      #f2f0ec;
+  --accent-soft: rgba(242, 240, 236, 0.12);
+  --link:        var(--text);
+  /* Call to action colour (Pyydä tarjous buttons, CTA glow) */
+  --cta:         #ff6b35;
+  --cta-rgb:     255, 107, 53;
+  --cta-hover:   #ff8457;
+  --on-cta:      #0a0a0a;   /* text on CTA buttons */
+  --btn-radius:  2px;
   --radius:      14px;
   --radius-sm:   8px;
   --nav-h:       72px;
@@ -97,7 +100,7 @@ a {
   text-decoration: none;
   transition: color var(--dur) var(--ease);
 }
-a:hover { color: var(--text); }
+a:hover { color: var(--cta); }
 
 :focus-visible {
   outline: 2px solid var(--accent);
@@ -122,8 +125,8 @@ a:hover { color: var(--text); }
   top: -100px;
   z-index: 1000;
   padding: 0.6rem 1rem;
-  background: var(--accent);
-  color: var(--on-accent);
+  background: var(--cta);
+  color: var(--on-cta);
   border-radius: var(--radius-sm);
   font-weight: 600;
 }
@@ -165,12 +168,14 @@ a:hover { color: var(--text); }
   align-items: center;
   justify-content: center;
   gap: 0.6rem;
-  padding: 0.95rem 1.6rem;
-  border-radius: 999px;
+  padding: 1rem 1.5rem;
+  border-radius: var(--btn-radius);
   border: 1px solid transparent;
   font-family: var(--font);
-  font-size: 0.95rem;
+  font-size: 0.8rem;
   font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
   line-height: 1;
   cursor: pointer;
   text-decoration: none;
@@ -180,8 +185,8 @@ a:hover { color: var(--text); }
 }
 .btn:active { transform: scale(0.97); }
 
-.btn-primary { background: var(--accent); color: var(--on-accent); }
-.btn-primary:hover { background: var(--accent-hover); color: var(--on-accent); }
+.btn-primary { background: var(--cta); color: var(--on-cta); }
+.btn-primary:hover { background: var(--cta-hover); color: var(--on-cta); }
 
 .btn-ghost {
   background: rgba(255, 255, 255, 0.04);
@@ -194,8 +199,8 @@ a:hover { color: var(--text); }
 .btn:disabled { opacity: 0.6; cursor: wait; }
 
 .btn-play-icon {
-  width: 26px; height: 26px;
-  border-radius: 50%;
+  width: 22px; height: 22px;
+  border-radius: var(--btn-radius);
   display: grid; place-items: center;
   background: var(--text);
   color: #0a0a0a;
@@ -212,7 +217,7 @@ a:hover { color: var(--text); }
   padding-bottom: 0.2rem;
 }
 .text-link::after { content: '→'; transition: transform var(--dur) var(--ease); }
-.text-link:hover { color: var(--accent); border-color: var(--accent); }
+.text-link:hover { color: var(--cta); border-color: var(--cta); }
 .text-link:hover::after { transform: translateX(4px); }
 
 /* ─── Video grid ────────────────────────────────────────────────────── */
@@ -261,8 +266,8 @@ a:hover { color: var(--text); }
   margin-bottom: 2rem;
 }
 .chip {
-  padding: 0.55rem 1.05rem;
-  border-radius: 999px;
+  padding: 0.6rem 1rem;
+  border-radius: var(--btn-radius);
   border: 1px solid var(--line);
   background: transparent;
   color: var(--text-muted);
