@@ -24,6 +24,12 @@ const hasShowreel = Boolean(showreel.id);
 
   <!-- HERO -->
   <section class="hero">
+    <script is:inline>
+      // Mark the hero for the intro before anything paints (skipped for reduced motion).
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.currentScript.parentElement.setAttribute('data-intro', '');
+      }
+    </script>
     <video class="hero-bg" autoplay loop muted playsinline preload="auto"
            poster="/img/kansivideo.jpg" aria-hidden="true">
       <source src="/img/kansivideo.webm" type="video/webm" />
@@ -37,25 +43,10 @@ const hasShowreel = Boolean(showreel.id);
           <source src="/img/tekstianimaatio.webm" type="video/webm" />
         </video>
       </div>
-      <script is:inline>
-        // The handwriting animation is a transparent WebM. Safari can't show WebM
-        // transparency, so it keeps the SVG signature with a wipe-in instead.
-        (function () {
-          var wrap = document.getElementById('hero-sig');
-          var v = wrap.querySelector('video');
-          var ua = navigator.userAgent;
-          var webkitOnly = /AppleWebKit/.test(ua) && !/Chrome|Chromium|Edg|OPR|Android/.test(ua);
-          if (webkitOnly || !v.canPlayType('video/webm; codecs="vp9"')) return;
-          wrap.classList.add('use-video');
-          v.hidden = false;
-          var p = v.play();
-          if (p && p.catch) p.catch(function () { wrap.classList.remove('use-video'); v.hidden = true; });
-        })();
-      </script>
-      <p class="eyebrow hero-in" style="--d:0.9s">{home.eyebrow}</p>
-      <h1 class="hero-title hero-in" style="--d:1s">{home.heroTitle}</h1>
-      <p class="lead hero-in" style="--d:1.15s">{home.heroText}</p>
-      <div class="hero-actions hero-in" style="--d:1.3s">
+      <p class="eyebrow hero-in" style="--d:0.05s">{home.eyebrow}</p>
+      <h1 class="hero-title hero-in" style="--d:0.15s">{home.heroTitle}</h1>
+      <p class="lead hero-in" style="--d:0.3s">{home.heroText}</p>
+      <div class="hero-actions hero-in" style="--d:0.45s">
         {hasShowreel ? (
           <button type="button" class="btn btn-ghost"
                   data-video-id={showreel.id}
@@ -72,6 +63,71 @@ const hasShowreel = Boolean(showreel.id);
         <a class="btn btn-primary" href="/yhteystiedot">{home.heroContactCta}</a>
       </div>
     </div>
+    <script is:inline>
+      /*
+       * Intro: the name writes itself large in the middle of the screen, then glides
+       * to its place in the hero and the rest of the text is revealed. Scrolling
+       * skips ahead: the name moves into place while it is still being written.
+       * The writing is a transparent WebM; Safari can't show WebM transparency,
+       * so it gets the SVG signature with a wipe-in instead.
+       */
+      (function () {
+        var hero = document.querySelector('.hero');
+        var wrap = document.getElementById('hero-sig');
+        var v = wrap.querySelector('video');
+        var ua = navigator.userAgent;
+        var webkitOnly = /AppleWebKit/.test(ua) && !/Chrome|Chromium|Edg|OPR|Android/.test(ua);
+        var useVideo = !webkitOnly && !!v.canPlayType('video/webm; codecs="vp9"');
+        var intro = hero.hasAttribute('data-intro');
+        var done = false;
+
+        if (useVideo) {
+          wrap.classList.add('use-video');
+          v.hidden = false;
+          v.playbackRate = 1.8;
+        }
+
+        function play() {
+          if (!useVideo) return;
+          v.playbackRate = 1.8;
+          var p = v.play();
+          if (p && p.catch) p.catch(function () { wrap.classList.remove('use-video'); v.hidden = true; });
+        }
+
+        if (!intro) { play(); return; }
+
+        // Start big and centred on screen.
+        var r = wrap.getBoundingClientRect();
+        var vw = window.innerWidth, vh = window.innerHeight;
+        var scale = Math.min(vw * 0.82, 1000) / r.width;
+        var tx = vw / 2 - (r.left + r.width / 2);
+        var ty = vh / 2 - (r.top + r.height / 2);
+        wrap.style.transform = 'translate(' + tx + 'px,' + ty + 'px) scale(' + scale + ')';
+        hero.classList.add('sig-placed');
+        play();
+
+        function finish() {
+          if (done) return;
+          done = true;
+          wrap.style.transition = 'transform 1s cubic-bezier(0.65, 0, 0.35, 1)';
+          wrap.style.transform = 'none';
+          setTimeout(function () { hero.classList.add('intro-done'); }, 450);
+          ['scroll', 'wheel', 'touchmove', 'keydown'].forEach(function (ev) {
+            window.removeEventListener(ev, finish);
+          });
+        }
+
+        if (useVideo) {
+          v.addEventListener('ended', finish);
+          setTimeout(finish, 3500); // in case the video stalls
+        } else {
+          setTimeout(finish, 1100); // after the SVG wipe
+        }
+        ['scroll', 'wheel', 'touchmove', 'keydown'].forEach(function (ev) {
+          window.addEventListener(ev, finish, { passive: true });
+        });
+      })();
+    </script>
 
     <a class="hero-scroll" href="#tyot" aria-label="Vieritä alas">
       <span></span>
@@ -219,10 +275,19 @@ const hasShowreel = Boolean(showreel.id);
     filter: drop-shadow(0 2px 18px rgba(0,0,0,0.5));
   }
   .hero-sig img, .hero-sig video { width: 100%; height: 100%; }
+  .hero-sig { transform-origin: center; will-change: transform; }
   .sig-svg {
     clip-path: inset(0 100% 0 0);
-    animation: sigWrite 1.4s cubic-bezier(0.65, 0, 0.35, 1) 0.15s forwards;
+    animation: sigWrite 1s cubic-bezier(0.65, 0, 0.35, 1) 0.15s forwards;
   }
+  /* Intro: hide until placed, hold the hero text until the name is in place */
+  .hero[data-intro]:not(.sig-placed) .hero-sig { visibility: hidden; }
+  .hero[data-intro]:not(.sig-placed) .sig-svg { animation-play-state: paused; }
+  .hero[data-intro]:not(.intro-done) .hero-in { animation-play-state: paused; }
+  .hero[data-intro]:not(.intro-done) .hero-bg { filter: brightness(0.55); }
+  .hero[data-intro]:not(.intro-done) .hero-scroll { opacity: 0; }
+  .hero-bg { transition: filter 1.2s ease; }
+  .hero-scroll { transition: opacity 1s ease; }
   .hero-sig.use-video .sig-svg { display: none; }
   @keyframes sigWrite { to { clip-path: inset(0 0 0 0); } }
   .hero-title {
