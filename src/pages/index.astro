@@ -311,7 +311,7 @@ const hasShowreel = Boolean(showreel.id);
   .hero-in {
     opacity: 0;
     transform: translateX(-24px);
-    animation: heroIn 1.8s var(--ease) var(--d, 0s) forwards;
+    animation: heroIn 1.2s cubic-bezier(0.7, 0, 0.25, 1) var(--d, 0s) forwards; /* slow start, decisive stop */
   }
   @keyframes heroIn { to { opacity: 1; transform: none; } }
 
