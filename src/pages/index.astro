@@ -40,7 +40,7 @@ const hasShowreel = Boolean(showreel.id);
       <div class="hero-sig" id="hero-sig">
         <img class="sig-svg" src="/img/nimitekstisvg.svg" alt="Justus Anttila" width="1091" height="462" />
         <video class="sig-video" muted playsinline preload="auto" aria-hidden="true" hidden>
-          <source src="/img/tekstianimaatio.webm" type="video/webm" />
+          <source src="/img/tekstianimaatio-60.webm" type="video/webm" />
         </video>
       </div>
       <p class="eyebrow hero-in" style="--d:0.05s">{home.eyebrow}</p>
@@ -68,7 +68,8 @@ const hasShowreel = Boolean(showreel.id);
        * Intro: the name writes itself large in the middle of the screen, then glides
        * to its place in the hero and the rest of the text is revealed. Scrolling
        * skips ahead: the name moves into place while it is still being written.
-       * The writing is a transparent WebM; Safari can't show WebM transparency,
+       * The writing is a transparent 60 fps WebM (original sped up 1.3x with
+       * blended in-between frames); Safari can't show WebM transparency,
        * so it gets the SVG signature with a wipe-in instead.
        */
       (function () {
@@ -84,12 +85,12 @@ const hasShowreel = Boolean(showreel.id);
         if (useVideo) {
           wrap.classList.add('use-video');
           v.hidden = false;
-          v.playbackRate = 1.3;
+          v.playbackRate = 1;
         }
 
         function play() {
           if (!useVideo) return;
-          v.playbackRate = 1.3;
+          v.playbackRate = 1;
           var p = v.play();
           if (p && p.catch) p.catch(function () { wrap.classList.remove('use-video'); v.hidden = true; });
         }
@@ -121,7 +122,7 @@ const hasShowreel = Boolean(showreel.id);
           // Start gliding a moment before the writing ends, so the two overlap.
           var LEAD = 0.3; // seconds of real time before the end
           v.addEventListener('timeupdate', function () {
-            var dur = isFinite(v.duration) ? v.duration : 3.2;
+            var dur = isFinite(v.duration) ? v.duration : 2.47;
             if ((dur - v.currentTime) / v.playbackRate <= LEAD) finish();
           });
           v.addEventListener('ended', finish);
