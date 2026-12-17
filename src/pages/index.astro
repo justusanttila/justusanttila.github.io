@@ -110,6 +110,7 @@ const hasShowreel = Boolean(showreel.id);
         function finish() {
           if (done) return;
           done = true;
+          hero.classList.add('sig-moving'); // background brightens during the move
           wrap.style.transition = 'transform 0.85s cubic-bezier(0.7, 0, 0.2, 1)';
           wrap.style.transform = 'none';
           // "Sliiide, tap tap tap": the name glides in, and as it lands
@@ -293,9 +294,9 @@ const hasShowreel = Boolean(showreel.id);
   .hero[data-intro]:not(.sig-placed) .hero-sig { visibility: hidden; }
   .hero[data-intro]:not(.sig-placed) .sig-svg { animation-play-state: paused; }
   .hero[data-intro]:not(.intro-done) .hero-in { animation-play-state: paused; }
-  .hero[data-intro]:not(.intro-done) .hero-bg { filter: brightness(0.55); }
+  .hero[data-intro]:not(.sig-moving) .hero-bg { filter: brightness(0.55); }
   .hero[data-intro]:not(.intro-done) .hero-scroll { opacity: 0; }
-  .hero-bg { transition: filter 1.2s ease; }
+  .hero-bg { transition: filter 0.85s ease-in-out; }
   .hero-scroll { transition: opacity 1s ease; }
   .hero-sig.use-video .sig-svg { display: none; }
   @keyframes sigWrite { to { clip-path: inset(0 0 0 0); } }
