@@ -31,6 +31,17 @@
   --bg-card:     var(--bg-raised);
 }
 
+/* ─── Page transitions ──────────────────────────────────────────────
+ * Cross-document view transitions (Chrome/Edge 126+, Safari 18.2+):
+ * pages cross-fade and the header stays in place. Other browsers load normally. */
+@view-transition { navigation: auto; }
+.site-nav { view-transition-name: site-nav; }
+::view-transition-old(root),
+::view-transition-new(root) { animation-duration: 0.25s; }
+@media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
+}
+
 /* ─── Reset ─────────────────────────────────────────────────────────── */
 *, *::before, *::after { box-sizing: border-box; }
 

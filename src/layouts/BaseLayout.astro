@@ -24,6 +24,9 @@ const ogImage = `${meta.siteUrl}/img/og-kansikuva.jpg`;
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="theme-color" content="#0a0a0a" />
+  <meta name="color-scheme" content="dark" />
+  <!-- Dark background before CSS loads, so there is no white flash between pages -->
+  <style is:inline>html{background:#0a0a0a}</style>
 
   <title>{title}</title>
   <meta name="description" content={description} />
