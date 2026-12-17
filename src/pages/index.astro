@@ -109,9 +109,9 @@ const hasShowreel = Boolean(showreel.id);
         function finish() {
           if (done) return;
           done = true;
-          wrap.style.transition = 'transform 1.2s cubic-bezier(0.65, 0, 0.35, 1)';
+          wrap.style.transition = 'transform 0.8s cubic-bezier(0.87, 0, 0.13, 1)';
           wrap.style.transform = 'none';
-          setTimeout(function () { hero.classList.add('intro-done'); }, 550);
+          setTimeout(function () { hero.classList.add('intro-done'); }, 400);
           ['scroll', 'wheel', 'touchmove', 'keydown'].forEach(function (ev) {
             window.removeEventListener(ev, finish);
           });
