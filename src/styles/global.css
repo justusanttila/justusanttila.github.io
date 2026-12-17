@@ -168,9 +168,11 @@ a:hover { color: var(--cta); }
   align-items: center;
   justify-content: center;
   gap: 0.6rem;
-  padding: 1rem 1.5rem;
-  border-radius: var(--btn-radius);
-  border: 1px solid transparent;
+  padding: 1.1rem 2rem;
+  border: 0;
+  /* Brush-stroke shape: the button colour shows through public/img/brush.svg */
+  -webkit-mask: url('/img/brush.svg') center / 100% 100% no-repeat;
+  mask: url('/img/brush.svg') center / 100% 100% no-repeat;
   font-family: var(--font);
   font-size: 0.8rem;
   font-weight: 600;
@@ -189,12 +191,12 @@ a:hover { color: var(--cta); }
 .btn-primary:hover { background: var(--cta-hover); color: var(--on-cta); }
 
 .btn-ghost {
-  background: rgba(255, 255, 255, 0.04);
-  border-color: rgba(255, 255, 255, 0.22);
   color: var(--text);
-  backdrop-filter: blur(6px);
+  background: rgba(255, 255, 255, 0.22);
+  -webkit-mask-image: url('/img/brush-2.svg');
+  mask-image: url('/img/brush-2.svg');
 }
-.btn-ghost:hover { background: rgba(255, 255, 255, 0.12); color: var(--text); }
+.btn-ghost:hover { background: rgba(255, 255, 255, 0.34); color: var(--text); }
 
 .btn:disabled { opacity: 0.6; cursor: wait; }
 
