@@ -168,11 +168,11 @@ a:hover { color: var(--cta); }
   align-items: center;
   justify-content: center;
   gap: 0.6rem;
-  padding: 1.15rem 2.6rem 2.35rem; /* extra bottom room: the stroke's solid body sits in its upper half */
+  padding: 1.35rem 2.6rem;
   border: 0;
-  /* Brush-stroke shape: the button colour shows through public/img/brush.png */
-  -webkit-mask: url('/img/brush.png') center / 100% 100% no-repeat;
-  mask: url('/img/brush.png') center / 100% 100% no-repeat;
+  /* Brush-stroke shape: the button colour shows through public/img/brush.svg */
+  -webkit-mask: url('/img/brush.svg') center / 100% 100% no-repeat;
+  mask: url('/img/brush.svg') center / 100% 100% no-repeat;
   font-family: var(--font);
   font-size: 0.8rem;
   font-weight: 600;
@@ -193,8 +193,8 @@ a:hover { color: var(--cta); }
 .btn-ghost {
   color: var(--text);
   background: rgba(255, 255, 255, 0.22);
-  -webkit-mask-image: url('/img/brush-2.png');
-  mask-image: url('/img/brush-2.png');
+  -webkit-mask-image: url('/img/brush-2.svg');
+  mask-image: url('/img/brush-2.svg');
 }
 .btn-ghost:hover { background: rgba(255, 255, 255, 0.34); color: var(--text); }
 
