@@ -120,7 +120,7 @@ const hasShowreel = Boolean(showreel.id);
             hero.classList.add('intro-done');
             document.documentElement.classList.remove('intro-running');
           }, 700);
-          ['scroll', 'wheel', 'touchmove', 'keydown'].forEach(function (ev) {
+          ['scroll', 'wheel', 'touchmove', 'keydown', 'pointerdown'].forEach(function (ev) {
             window.removeEventListener(ev, finish);
           });
         }
@@ -137,7 +137,7 @@ const hasShowreel = Boolean(showreel.id);
         } else {
           setTimeout(finish, 1500); // after the SVG wipe
         }
-        ['scroll', 'wheel', 'touchmove', 'keydown'].forEach(function (ev) {
+        ['scroll', 'wheel', 'touchmove', 'keydown', 'pointerdown'].forEach(function (ev) {
           window.addEventListener(ev, finish, { passive: true });
         });
       })();
