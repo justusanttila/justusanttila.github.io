@@ -1,0 +1,61 @@
+---
+import { process } from '../data/content.js';
+---
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <p class="eyebrow">Prosessi</p>
+        <h2>{process.heading}</h2>
+      </div>
+    </div>
+    <ol class="steps" role="list">
+      {process.steps.map((s, i) => (
+        <li class="step reveal">
+          <span class="step-num">{String(i + 1).padStart(2, '0')}</span>
+          <h3>{s.title}</h3>
+          <p>{s.text}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .step {
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--line);
+    position: relative;
+  }
+  .step::before {
+    content: '';
+    position: absolute;
+    top: -1px;
+    left: 0;
+    width: 40px;
+    height: 2px;
+    background: var(--accent);
+  }
+  .step-num {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 2.6rem;
+    font-weight: 800;
+    line-height: 1;
+    color: var(--text-dim);
+    margin-bottom: 1.25rem;
+  }
+  .step h3 { margin-bottom: 0.5rem; }
+  .step p { font-size: 0.95rem; }
+  @media (max-width: 960px) { .steps { grid-template-columns: 1fr 1fr; gap: 2.5rem 1.5rem; } }
+  @media (max-width: 560px) { .steps { grid-template-columns: 1fr; } }
+</style>

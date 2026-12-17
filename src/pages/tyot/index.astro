@@ -1,0 +1,121 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import VideoThumb from '../../components/VideoThumb.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { work } from '../../data/content.js';
+import { getCategories } from '../../data/videos.js';
+
+const main = getCategories();
+const archive = getCategories({ archive: true });
+---
+
+<BaseLayout title={work.pageTitle} description={work.metaDescription}>
+  <header class="page-head">
+    <div class="wrap">
+      <p class="eyebrow">Portfolio</p>
+      <h1>{work.heading}</h1>
+      <p>{work.intro}</p>
+    </div>
+  </header>
+
+  <section class="work-section">
+    <div class="wrap">
+      <div class="chips" role="group" aria-label="Suodata kategorian mukaan">
+        <button type="button" class="chip" data-filter="all" aria-pressed="true">{work.allLabel}</button>
+        {main.map((c) => (
+          <button type="button" class="chip" data-filter={c.id} aria-pressed="false">{c.label}</button>
+        ))}
+      </div>
+
+      <div class="work-grid" id="work-grid">
+        {main.flatMap((c) =>
+          c.items.map((v) => (
+            <VideoThumb id={v.id} poster={v.poster} title={v.title} description={v.description} label={c.label} category={c.id} />
+          ))
+        )}
+      </div>
+    </div>
+  </section>
+
+  <section class="section archive">
+    <div class="wrap">
+      <details class="archive-box">
+        <summary>
+          <span>
+            <span class="archive-title">{work.archiveHeading}</span>
+            <span class="archive-text">{work.archiveText}</span>
+          </span>
+          <span class="archive-icon" aria-hidden="true"></span>
+        </summary>
+        {archive.map((c) => (
+          <div class="archive-cat">
+            <h2 class="archive-cat-title">{c.label}</h2>
+            {c.intro && <p class="archive-cat-intro">{c.intro}</p>}
+            <div class="work-grid">
+              {c.items.map((v) => (
+                <VideoThumb id={v.id} poster={v.poster} title={v.title} description={v.description} />
+              ))}
+            </div>
+          </div>
+        ))}
+      </details>
+    </div>
+  </section>
+
+  <CtaBand heading="Löysitkö sopivan tyylin?" text="Kerro projektistasi, niin mietitään yhdessä miten se kannattaa toteuttaa." />
+</BaseLayout>
+
+<style>
+  .work-grid :global(.vthumb) { animation: fadeIn 0.5s var(--ease) both; }
+  .work-grid :global(.vthumb[hidden]) { display: none; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+  .archive { padding-top: clamp(4rem, 8vw, 6rem) !important; }
+  .archive-box { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .archive-box summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.75rem 0;
+    cursor: pointer;
+    list-style: none;
+  }
+  .archive-box summary::-webkit-details-marker { display: none; }
+  .archive-title { display: block; font-family: var(--font-display); font-size: 1.8rem; font-weight: 700; }
+  .archive-text { color: var(--text-muted); font-size: 0.95rem; }
+  .archive-icon { position: relative; width: 18px; height: 18px; flex-shrink: 0; }
+  .archive-icon::before, .archive-icon::after {
+    content: ''; position: absolute; background: var(--accent); border-radius: 2px;
+    transition: transform 0.3s ease;
+  }
+  .archive-icon::before { left: 8px; top: 0; width: 2px; height: 18px; }
+  .archive-icon::after  { top: 8px; left: 0; width: 18px; height: 2px; }
+  .archive-box[open] .archive-icon::before { transform: rotate(90deg); }
+  .archive-cat { padding: 1rem 0 3rem; }
+  .archive-cat-title { font-size: 1.5rem; margin-bottom: 0.5rem; }
+  .archive-cat-intro { max-width: 70ch; margin-bottom: 1.5rem; }
+</style>
+
+<script>
+  const chips = document.querySelectorAll<HTMLButtonElement>('.chip[data-filter]');
+  const cards = document.querySelectorAll<HTMLElement>('#work-grid .vthumb');
+
+  function apply(filter: string) {
+    chips.forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.filter === filter)));
+    cards.forEach((card) => {
+      card.hidden = filter !== 'all' && card.dataset.category !== filter;
+    });
+  }
+
+  chips.forEach((chip) =>
+    chip.addEventListener('click', () => {
+      const f = chip.dataset.filter ?? 'all';
+      apply(f);
+      history.replaceState(null, '', f === 'all' ? location.pathname : `#${f}`);
+    })
+  );
+
+  const initial = location.hash.slice(1);
+  if (initial && [...chips].some((c) => c.dataset.filter === initial)) apply(initial);
+</script>

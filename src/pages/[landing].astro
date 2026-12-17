@@ -1,0 +1,192 @@
+---
+/**
+ * Standalone landing pages, one per entry in data/landings.js.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import VideoThumb from '../components/VideoThumb.astro';
+import ProcessSteps from '../components/ProcessSteps.astro';
+import FaqAccordion from '../components/FaqAccordion.astro';
+import ContactForm from '../components/ContactForm.astro';
+import { landings } from '../data/landings.js';
+import { getVideosById } from '../data/videos.js';
+import { services, faq } from '../data/pricing.js';
+import { meta } from '../data/content.js';
+
+export function getStaticPaths() {
+  return landings.map((l) => ({ params: { landing: l.slug }, props: { page: l } }));
+}
+
+const { page } = Astro.props;
+const vids = getVideosById(page.videos);
+const svc = page.services.map((id) => services.find((s) => s.id === id)).filter(Boolean);
+const first = vids[0];
+---
+
+<BaseLayout title={page.pageTitle} description={page.metaDescription} overlayNav>
+
+  <section class="lp-hero">
+    {page.heroVideo && (
+      <video class="lp-hero-bg" autoplay loop muted playsinline poster={page.heroPoster} aria-hidden="true">
+        <source src={page.heroVideo} type="video/webm" />
+      </video>
+    )}
+    <div class="lp-hero-shade" aria-hidden="true"></div>
+    <div class="wrap lp-hero-content">
+      <p class="eyebrow">{page.eyebrow}</p>
+      <h1>{page.heroTitle}</h1>
+      <p class="lead">{page.heroText}</p>
+      <div class="lp-actions">
+        <a class="btn btn-primary" href="#tarjous">Pyydä tarjous</a>
+        {first && (
+          <button type="button" class="btn btn-ghost"
+                  data-video-id={first.id} data-video-platform="youtube" data-video-title={first.title}>
+            <span class="btn-play-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="12" height="12"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></svg>
+            </span>
+            Katso esimerkki
+          </button>
+        )}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <ul class="lp-points" role="list">
+        {page.points.map((p) => (
+          <li class="reveal">
+            <h2 class="lp-point-title">{p.title}</h2>
+            <p>{p.text}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  {vids.length > 0 && (
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head reveal"><h2>{page.videosHeading}</h2></div>
+        <div class:list={['work-grid', { single: vids.length === 1, pairs: vids.length === 2 || vids.length === 4 }]}>
+          {vids.map((v) => (
+            <div class="reveal">
+              <VideoThumb id={v.id} poster={v.poster} title={v.title} description={v.description} label={v.categoryLabel} large={vids.length === 1} />
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head reveal"><h2>Hinnat</h2></div>
+      <div class="lp-prices">
+        {svc.map((s) => (
+          <article class="lp-price reveal">
+            <h3>{s.title}</h3>
+            <p class="lp-price-num">{s.price}</p>
+            <p>{s.description}</p>
+            {s.includes.length > 0 && (
+              <ul role="list">{s.includes.map((x) => <li>{x}</li>)}</ul>
+            )}
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <ProcessSteps />
+
+  <section class="section">
+    <div class="wrap lp-faq">
+      <h2 class="reveal">Usein kysyttyä</h2>
+      <div class="reveal"><FaqAccordion items={faq} /></div>
+    </div>
+  </section>
+
+  <section class="section" id="tarjous">
+    <div class="wrap lp-contact">
+      <div>
+        <p class="eyebrow">Tarjouspyyntö</p>
+        <h2>Kerro projektistasi</h2>
+        <p class="lead">Kerro mitä tarvitset ja milloin. Vastaan yleensä 1–2 arkipäivän sisällä.</p>
+        <p>Tai lähetä sähköpostia: <a href={`mailto:${meta.email}`}>{meta.email}</a></p>
+        <p class="lp-more"><a class="text-link" href="/tyot/">Katso kaikki työt</a></p>
+      </div>
+      <div class="lp-form">
+        <ContactForm service={page.formService} />
+      </div>
+    </div>
+  </section>
+
+  <script
+    src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"
+    is:inline
+  ></script>
+</BaseLayout>
+
+<style>
+  .lp-hero {
+    position: relative;
+    min-height: 88svh;
+    display: flex;
+    align-items: flex-end;
+    overflow: hidden;
+    padding: calc(var(--nav-h) + 4rem) 0 clamp(4rem, 10vh, 7rem);
+  }
+  .lp-hero-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .lp-hero-shade {
+    position: absolute; inset: 0;
+    background:
+      linear-gradient(to top, var(--bg) 0%, rgba(10,10,10,0.55) 40%, rgba(10,10,10,0.5) 100%),
+      linear-gradient(to right, rgba(10,10,10,0.6), transparent 70%);
+  }
+  .lp-hero-content { position: relative; z-index: 1; }
+  .lp-hero h1 { max-width: 14ch; font-size: clamp(2.8rem, 8vw, 6.5rem); line-height: 0.95; letter-spacing: -0.035em; margin-bottom: 1.5rem; }
+  .lp-hero .lead { color: rgba(242,240,236,0.85); margin-bottom: 2.25rem; max-width: 46ch; }
+  .lp-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+
+  .lp-points {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .lp-points li { padding-top: 1.5rem; border-top: 1px solid var(--line); position: relative; }
+  .lp-points li::before { content: ''; position: absolute; top: -1px; left: 0; width: 40px; height: 2px; background: var(--accent); }
+  .lp-point-title { font-size: clamp(1.3rem, 2.2vw, 1.7rem); margin-bottom: 0.6rem; }
+  @media (max-width: 760px) { .lp-points { grid-template-columns: 1fr; } }
+
+  .work-grid.single { grid-template-columns: minmax(0, 900px); }
+  @media (min-width: 700px) { .work-grid.pairs { grid-template-columns: 1fr 1fr; } }
+
+  .lp-prices {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+    gap: 1.25rem;
+  }
+  .lp-price {
+    padding: 2rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--bg-raised);
+  }
+  .lp-price h3 { margin-bottom: 0.5rem; }
+  .lp-price-num { font-family: var(--font-display); font-size: 1.6rem; font-weight: 700; color: var(--accent); margin-bottom: 1rem; }
+  .lp-price ul { list-style: none; padding: 0; margin: 1.25rem 0 0; display: grid; gap: 0.4rem; color: var(--text-muted); font-size: 0.95rem; }
+  .lp-price li::before { content: '—'; color: var(--accent); margin-right: 0.6rem; }
+
+  .lp-faq { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 2rem 4rem; align-items: start; }
+  @media (max-width: 860px) { .lp-faq { grid-template-columns: 1fr; } }
+
+  #tarjous { scroll-margin-top: var(--nav-h); }
+  .lp-contact { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 6vw, 5rem); align-items: start; }
+  .lp-contact .lead { margin-bottom: 1.5rem; }
+  .lp-more { margin-top: 2rem; }
+  .lp-form { padding: clamp(1.5rem, 4vw, 2.5rem); border: 1px solid var(--line); border-radius: calc(var(--radius) * 1.25); background: var(--bg-raised); }
+  .lp-form :global(.contact-form) { margin-top: 0; max-width: none; }
+  @media (max-width: 900px) { .lp-contact { grid-template-columns: 1fr; } }
+</style>

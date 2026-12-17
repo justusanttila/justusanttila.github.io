@@ -5,6 +5,12 @@
  * Update the data-emailjs-* attributes with real credentials.
  */
 import { contact } from '../data/content.js';
+
+interface Props {
+  service?: string;
+}
+
+const { service = '' } = Astro.props;
 ---
 
 <form
@@ -34,7 +40,7 @@ import { contact } from '../data/content.js';
     <label for="service">{contact.labels.service}</label>
     <select id="service" name="service">
       {contact.serviceOptions.map((opt) => (
-        <option value={opt.value}>{opt.label}</option>
+        <option value={opt.value} selected={opt.value === service}>{opt.label}</option>
       ))}
     </select>
   </div>
@@ -208,6 +214,7 @@ import { contact } from '../data/content.js';
           };
           const rawService = legacyServiceValueMap[selectedService] ?? selectedService;
           const serviceMap: Record<string, string> = {
+            dp: 'Kuvaajaksi produktioon (DP)',
             haavideo: 'Häävideo',
             musiikkivideo: 'Musiikkivideo',
             yritysvideo: 'Yritysvideo',

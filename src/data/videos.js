@@ -5,17 +5,27 @@
  *   id:          YouTube video ID (the part after watch?v= or youtu.be/)
  *   title:       Display title
  *   description: Short description shown under the video
- *   featured:    number → lower number appears higher on home page teaser (optional)
+ *   featured:    number → shown on the home page, lower number first (optional)
+ *   poster:      own thumbnail image, e.g. '/img/tyot/turun-paiva.jpg' (optional)
+ *
+ * Categories with archive: true are listed under "Arkisto" on /tyot/.
  */
 
+/**
+ * Showreel: YouTube or Vimeo video shown from the "Katso showreel" button.
+ * Leave id empty until the showreel exists; the button then links to /tyot/.
+ *   platform: 'youtube' | 'vimeo'
+ */
+export const showreel = { platform: 'youtube', id: '' };
+
 export const videoCategories = [
-  { id: 'yritysvideot',     label: 'Yritysvideot' },
-  { id: 'musiikkivideot',   label: 'Musiikkivideot' },
   { id: 'lyhytelokuvat',    label: 'Lyhytelokuvat' },
-  { id: 'tyylivideot',      label: 'Tyylivideot' },
-  { id: 'sisallontuotanto', label: 'Suomen Sisällöntuotanto' },
+  { id: 'musiikkivideot',   label: 'Musiikkivideot' },
+  { id: 'yritysvideot',     label: 'Yritysvideot' },
   { id: 'haavideot',        label: 'Häävideot' },
-  { id: 'hybridi',          label: 'HybridiSpeksi' },
+  { id: 'tyylivideot',      label: 'Tyylivideot',             archive: true },
+  { id: 'sisallontuotanto', label: 'Suomen Sisällöntuotanto', archive: true },
+  { id: 'hybridi',          label: 'HybridiSpeksi',           archive: true },
 ];
 
 export const videos = {
@@ -27,7 +37,7 @@ export const videos = {
         id: 'VQMspQF6A_M',
         title: 'Turun päivä 2025',
         description: 'Tapahtumakooste Turun päivän 2025 tunnelmista.',
-        featured: 1,
+        featured: 4,
       },
       {
         id: 'p_IRrpFw7zM',
@@ -38,6 +48,7 @@ export const videos = {
         id: 'lFAp9xn3WGU',
         title: 'Lemon ranta',
         description: 'Mainosvideo Lemon rannalle.',
+        featured: 6,
       },
       {
         id: 'ZU-CjSIXnC0',
@@ -55,7 +66,7 @@ export const videos = {
         id: 'pdSqCGR8epU',
         title: 'HURMOX - Kiirekiire',
         description: 'Energinen biisi ja musiikkivideo arjen kiireestä.',
-        featured: 2
+        featured: 2,
       },
       {
         id: 'ztX8xv-4Yys',
@@ -70,7 +81,8 @@ export const videos = {
       {
         id: 'puMBpccmGBA',
         title: 'Bålder Quartet – La Folia',
-        description: 'Klassinen musiikkivideo Bålder Quartetille Vivaldin La Folia sävellyksestä',
+        description: 'Klassinen musiikkivideo Bålder Quartetille Vivaldin La Folia -sävellyksestä.',
+        featured: 5,
       },
       {
         id: 'XWU9Gp-FiDU',
@@ -88,11 +100,12 @@ export const videos = {
         id: 'tRztWATosW0',
         title: 'Menneisyyden Säröt',
         description: 'Salaperäinen kutsu kokoaa joukon nuoria aikuisia mökille viikonloppua viettämään. Viikonlopun aikana vanhat ihmissuhteet, käsittelemätön suru ja menneisyyden ristiriidat alkavat nousta pintaan. Jokaisen on kohdattava, mitä on yrittänyt vältellä ja päättämään, jatkaako eteenpäin vai jääkö kiinni menneeseen.',
-        featured: 3,
+        featured: 1,
       },
       {
         id: '2kdkR3WONfo',
         title: 'Kuulustelu',
+        featured: 3,
         description: 'Tuntematon nainen on hyökännyt rikollisporukan kimppuun ja hänet on vangittu. Kuka hän oikein on ja miksi hän on lähtenyt tappelemaan rikollisten kanssa?',
       },
       {
@@ -175,13 +188,12 @@ export const videos = {
 
   haavideot: {
     heading: 'Häävideot',
-    intro:
-      ' ',
+    intro: 'Hääpäivän parhaat hetket elokuvana.',
     items: [
       {
         id: '1zE0N9esQes',
         title: 'Victoria ja Kinu',
-        description: 'Tekemäni häävideo muutaman vuoden takaa. Kalusto on ehtinyt päivittyä ja ote parantua tämän videon jälkeen.',
+        description: 'Häävideo Victorian ja Kinun hääpäivästä.',
       },
     ],
   },
@@ -233,4 +245,49 @@ export function getFeaturedVideos() {
     .filter((v) => v.__rank !== null && Number.isFinite(v.__rank))
     .sort((a, b) => a.__rank - b.__rank || a.__order - b.__order)
     .map(({ __rank, __order, ...video }) => video);
+}
+
+/**
+ * Returns categories with their videos, split by archive flag.
+ */
+export function getCategories({ archive = false } = {}) {
+  return videoCategories
+    .filter((c) => Boolean(c.archive) === archive)
+    .map((c) => ({ ...c, ...videos[c.id] }));
+}
+
+/** YouTube thumbnail URL. */
+export function thumb(id, size = 'maxresdefault') {
+  return `https://i.ytimg.com/vi/${id}/${size}.jpg`;
+}
+
+const thumbCache = new Map();
+
+/**
+ * Picks the sharpest YouTube thumbnail that exists, at build time.
+ * Falls back to hqdefault (always present) if the check fails.
+ */
+export async function bestThumb(id) {
+  if (thumbCache.has(id)) return thumbCache.get(id);
+  const job = (async () => {
+    for (const size of ['maxresdefault', 'sddefault']) {
+      try {
+        const res = await fetch(thumb(id, size), { method: 'HEAD' });
+        if (res.ok) return thumb(id, size);
+      } catch {
+        break;
+      }
+    }
+    return thumb(id, 'hqdefault');
+  })();
+  thumbCache.set(id, job);
+  return job;
+}
+
+/** Finds videos by YouTube id, in the given order, with category labels. */
+export function getVideosById(ids) {
+  const all = videoCategories.flatMap((c) =>
+    videos[c.id].items.map((v) => ({ ...v, categoryLabel: c.label }))
+  );
+  return ids.map((id) => all.find((v) => v.id === id)).filter(Boolean);
 }

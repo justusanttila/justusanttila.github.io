@@ -1,0 +1,104 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProcessSteps from '../../components/ProcessSteps.astro';
+import FaqAccordion from '../../components/FaqAccordion.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { services as page } from '../../data/content.js';
+import { services, faq } from '../../data/pricing.js';
+---
+
+<BaseLayout title={page.pageTitle} description={page.metaDescription}>
+  <header class="page-head">
+    <div class="wrap">
+      <p class="eyebrow">Palvelut</p>
+      <h1>{page.heading}</h1>
+      <p>{page.intro}</p>
+    </div>
+  </header>
+
+  <section class="services">
+    <div class="wrap">
+      {services.map((s, i) => (
+        <article class="svc reveal" id={s.id}>
+          <span class="svc-num">{String(i + 1).padStart(2, '0')}</span>
+          <div class="svc-main">
+            <h2>{s.title}</h2>
+            <p>{s.description}</p>
+            {s.workCategory && (
+              <a class="text-link" href={`/tyot/#${s.workCategory}`}>Katso esimerkkejä</a>
+            )}
+          </div>
+          <div class="svc-side">
+            <p class="svc-price">{s.price}</p>
+            {s.includes.length > 0 && (
+              <ul role="list">
+                {s.includes.map((x) => <li>{x}</li>)}
+              </ul>
+            )}
+            <a class="btn btn-ghost" href="/yhteystiedot/">{page.ctaButton}</a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <ProcessSteps />
+
+  <section class="section">
+    <div class="wrap faq-wrap">
+      <div class="reveal">
+        <p class="eyebrow">FAQ</p>
+        <h2>{page.faqHeading}</h2>
+      </div>
+      <div class="reveal"><FaqAccordion items={faq} /></div>
+    </div>
+  </section>
+
+  <CtaBand />
+</BaseLayout>
+
+<style>
+  .services { padding-bottom: clamp(4rem, 8vw, 7rem); }
+  .svc {
+    display: grid;
+    grid-template-columns: 4rem minmax(0, 1.4fr) minmax(0, 1fr);
+    gap: 1.5rem 3rem;
+    padding: clamp(2rem, 4vw, 3rem) 0;
+    border-top: 1px solid var(--line);
+    scroll-margin-top: calc(var(--nav-h) + 1rem);
+  }
+  .svc:last-child { border-bottom: 1px solid var(--line); }
+  .svc-num { font-size: 0.85rem; color: var(--text-dim); padding-top: 0.6rem; }
+  .svc-main h2 { font-size: clamp(1.8rem, 3.5vw, 2.6rem); margin-bottom: 0.9rem; }
+  .svc-main p { max-width: 52ch; margin-bottom: 1.5rem; }
+  .svc-price {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 1rem;
+  }
+  .svc-side ul {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 1.5rem;
+    display: grid;
+    gap: 0.45rem;
+    color: var(--text-muted);
+    font-size: 0.95rem;
+  }
+  .svc-side li::before { content: '—'; color: var(--accent); margin-right: 0.6rem; }
+  .svc:target .svc-main h2 { color: var(--accent); }
+  @media (max-width: 860px) {
+    .svc { grid-template-columns: 1fr; gap: 1rem; }
+    .svc-num { padding: 0; }
+  }
+
+  .faq-wrap {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+    gap: 2rem 4rem;
+    align-items: start;
+  }
+  @media (max-width: 860px) { .faq-wrap { grid-template-columns: 1fr; } }
+</style>

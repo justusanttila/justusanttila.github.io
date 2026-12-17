@@ -1,0 +1,101 @@
+---
+/**
+ * VideoModal.astro — One shared player dialog. Any element with
+ * data-video-id (and optional data-video-platform, data-video-title) opens it.
+ */
+---
+
+<dialog id="video-modal" class="vmodal" aria-label="Videosoitin">
+  <div class="vmodal-inner">
+    <button type="button" class="vmodal-close" aria-label="Sulje video">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+    <div class="vmodal-frame"></div>
+  </div>
+</dialog>
+
+<style>
+  .vmodal {
+    width: min(92vw, 1400px);
+    max-width: none;
+    max-height: none;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    overflow: visible;
+  }
+  .vmodal::backdrop {
+    background: rgba(0, 0, 0, 0.9);
+    backdrop-filter: blur(6px);
+  }
+  .vmodal[open] { animation: vmodalIn 0.4s cubic-bezier(0.22, 1, 0.36, 1); }
+  @keyframes vmodalIn {
+    from { opacity: 0; transform: scale(0.97); }
+    to   { opacity: 1; transform: none; }
+  }
+  .vmodal-inner { position: relative; }
+  .vmodal-frame {
+    aspect-ratio: 16 / 9;
+    max-height: 82vh;
+    margin: 0 auto;
+    background: #000;
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .vmodal-close {
+    position: absolute;
+    top: -3rem;
+    right: 0;
+    width: 40px;
+    height: 40px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.25);
+    background: transparent;
+    color: #fff;
+    cursor: pointer;
+  }
+  .vmodal-close:hover { background: rgba(255,255,255,0.12); }
+</style>
+
+<script>
+  const modal = document.getElementById('video-modal') as HTMLDialogElement | null;
+  const frame = modal?.querySelector<HTMLElement>('.vmodal-frame');
+
+  function embedUrl(platform: string, id: string) {
+    if (platform === 'vimeo') {
+      return `https://player.vimeo.com/video/${id}?autoplay=1&dnt=1`;
+    }
+    return `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&modestbranding=1&playsinline=1`;
+  }
+
+  function open(platform: string, id: string, title: string) {
+    if (!modal || !frame) return;
+    const iframe = document.createElement('iframe');
+    iframe.src = embedUrl(platform, id);
+    iframe.title = title;
+    iframe.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture';
+    iframe.allowFullscreen = true;
+    iframe.style.cssText = 'width:100%;height:100%;border:0;display:block';
+    frame.replaceChildren(iframe);
+    modal.showModal();
+  }
+
+  function close() {
+    modal?.close();
+  }
+
+  modal?.addEventListener('close', () => frame?.replaceChildren());
+  modal?.querySelector('.vmodal-close')?.addEventListener('click', close);
+  modal?.addEventListener('click', (e) => {
+    if (e.target === modal) close();
+  });
+
+  document.addEventListener('click', (e) => {
+    const trigger = (e.target as Element).closest<HTMLElement>('[data-video-id]');
+    if (!trigger || !trigger.dataset.videoId) return;
+    e.preventDefault();
+    open(trigger.dataset.videoPlatform ?? 'youtube', trigger.dataset.videoId, trigger.dataset.videoTitle ?? '');
+  });
+</script>

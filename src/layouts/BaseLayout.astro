@@ -1,15 +1,19 @@
 ---
-import { meta } from '../data/content.js';
+import { meta, nav } from '../data/content.js';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import VideoModal from '../components/VideoModal.astro';
 import '../styles/global.css';
 
 interface Props {
   title: string;
   description: string;
-  ogUrl?: string;
+  overlayNav?: boolean;
 }
 
-const { title, description, ogUrl = 'https://justusanttila.fi/' } = Astro.props;
-const ogImage = 'https://justusanttila.fi/img/og-kansikuva.jpg';
+const { title, description, overlayNav = false } = Astro.props;
+const canonical = new URL(Astro.url.pathname, meta.siteUrl).href;
+const ogImage = `${meta.siteUrl}/img/og-kansikuva.jpg`;
 ---
 
 <!doctype html>
@@ -17,18 +21,21 @@ const ogImage = 'https://justusanttila.fi/img/og-kansikuva.jpg';
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="theme-color" content="#090909" />
+  <meta name="theme-color" content="#0a0a0a" />
 
   <title>{title}</title>
   <meta name="description" content={description} />
   <meta name="author" content="Justus Anttila" />
+  <link rel="canonical" href={canonical} />
 
   <!-- Open Graph -->
   <meta property="og:type"        content="website" />
+  <meta property="og:locale"      content="fi_FI" />
+  <meta property="og:site_name"   content={meta.siteName} />
   <meta property="og:title"       content={title} />
   <meta property="og:description" content={description} />
   <meta property="og:image"       content={ogImage} />
-  <meta property="og:url"         content={ogUrl} />
+  <meta property="og:url"         content={canonical} />
 
   <!-- Icons -->
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
@@ -44,28 +51,59 @@ const ogImage = 'https://justusanttila.fi/img/og-kansikuva.jpg';
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet"
-        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" />
+        href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,500..800&family=Inter:wght@400;500;600&display=swap" />
 
-  <!-- JSON-LD base -->
+  <!-- JSON-LD -->
   <script type="application/ld+json" set:html={JSON.stringify({
     "@context": "https://schema.org",
-    "@type": "Organization",
+    "@type": "LocalBusiness",
     "name": meta.siteName,
-    "url": "https://justusanttila.fi/",
+    "url": `${meta.siteUrl}/`,
     "email": meta.email,
+    "image": ogImage,
+    "founder": { "@type": "Person", "name": "Justus Anttila" },
+    "areaServed": "FI",
     "address": {
       "@type": "PostalAddress",
       "addressLocality": meta.city,
+      "postalCode": meta.postalCode,
       "addressCountry": "FI"
-    }
+    },
+    "sameAs": [meta.instagramUrl, meta.youtubeUrl]
   })} />
 
   <!-- Clicky Analytics -->
-  <a title="Web Analytics" href="https://clicky.com/101281409"><img alt="Clicky" src="//static.getclicky.com/media/links/badge.gif" /></a>
   <script async data-id="101281409" src="//static.getclicky.com/js"></script>
 </head>
 <body>
-  <a href="#main-content" class="skip-link">Hyppää pääsisältöön</a>
-  <slot />
+  <a href="#main-content" class="skip-link">{nav.skipLink}</a>
+  <Nav overlay={overlayNav} />
+
+  <main id="main-content">
+    <slot />
+  </main>
+
+  <Footer>
+    <a class="clicky-badge" title="Web Analytics" href="https://clicky.com/101281409">
+      <img alt="Clicky" src="//static.getclicky.com/media/links/badge.gif" width="80" height="15" loading="lazy" />
+    </a>
+  </Footer>
+
+  <VideoModal />
+
+  <script>
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            io.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.08, rootMargin: '0px 0px -40px 0px' }
+    );
+    document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+  </script>
 </body>
 </html>
