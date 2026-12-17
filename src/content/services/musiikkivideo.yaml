@@ -1,0 +1,15 @@
+# Service "Musiikkivideot". The file name is its id and its anchor on /palvelut
+# (/palvelut#musiikkivideo). src/content.config.ts describes every field.
+order: 4
+title: Musiikkivideot
+price: Alk. 1000€ (sis. alv)
+summary: Perinteikäs tai vähän erikoisempi. Juuri sinunlaisesi musiikkivideo.
+description: >-
+  Ideoidaan yhdessä konsepti, joka sopii biisiin ja artistiin. Olen tehnyt
+  videoita niin poppiin kuin klassiseen musiikkiin.
+includes:
+  - Konseptin ideointi
+  - Kuvaus ja ohjaus
+  - Editointi ja jälkikäsittely
+workCategory: musiikkivideot
+home: true

@@ -1,0 +1,27 @@
+# Landing page at /haat. src/content.config.ts describes every field.
+order: 2
+pageTitle: Häävideot – Justus Anttila
+metaDescription: >-
+  Häävideo, jossa hääpäivänne parhaat hetket noin 5–10 minuutin elokuvana.
+  Kuvaus vihkimisestä juhlan loppuun. Alk. 1000 € (sis. alv).
+eyebrow: Häävideot
+heroTitle: Hääpäivänne elokuvana.
+heroText: >-
+  Kuvaan päivän vihkimisestä juhlan loppuun ja teen parhaista hetkistä noin 5–10
+  minuutin elokuvan, johon on mukava palata vuosienkin päästä.
+services:
+  - haavideo
+videosHeading: Esimerkki
+videos:
+  - 1zE0N9esQes
+pointsHeading: Mitä saatte
+points:
+  - title: Koko päivä
+    text: Kuvaus vihkimisestä juhlan loppuun, ilman kiirettä.
+  - title: 5–10 minuutin elokuva
+    text: Päivän tärkeimmät hetket tarinaksi leikattuna.
+  - title: Teidän musiikkinne
+    text: Video leikataan valitsemaanne musiikkiin.
+formService: haavideo
+heroVideo: /img/kansivideo.webm
+heroPoster: /img/kansivideo.jpg

@@ -1,0 +1,31 @@
+# Landing page at /artisteille. src/content.config.ts describes every field.
+order: 3
+pageTitle: Musiikkivideot – Justus Anttila
+metaDescription: >-
+  Musiikkivideot artisteille ja bändeille, poppista klassiseen. Konseptin
+  ideointi, kuvaus ja editointi. Alk. 1000 € (sis. alv).
+eyebrow: Artisteille ja bändeille
+heroTitle: Musiikkivideo, joka näyttää sinulta.
+heroText: >-
+  Perinteikäs tai vähän erikoisempi. Ideoidaan yhdessä konsepti, joka sopii
+  biisiin, ja toteutan sen alusta loppuun.
+services:
+  - musiikkivideo
+videosHeading: Musiikkivideoita
+videos:
+  - pdSqCGR8epU
+  - ztX8xv-4Yys
+  - puMBpccmGBA
+  - EpbMHqssn0k
+  - XWU9Gp-FiDU
+pointsHeading: Miten teen
+points:
+  - title: Konsepti yhdessä
+    text: Ideoidaan tyyli ja tarina, joka tukee biisiä.
+  - title: Laaja skaala
+    text: Energistä poppia, jouluista tunnelmaa ja klassista musiikkia.
+  - title: Elokuvallinen kuva
+    text: Lyhytelokuvien kuvaajana tiedän, miten kuva kertoo tarinaa.
+formService: musiikkivideo
+heroVideo: /img/kansivideo.webm
+heroPoster: /img/kansivideo.jpg

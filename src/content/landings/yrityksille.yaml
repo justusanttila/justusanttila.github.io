@@ -1,0 +1,34 @@
+# Landing page at /yrityksille. src/content.config.ts describes every field.
+order: 1
+pageTitle: Videot yrityksille – Justus Anttila
+metaDescription: >-
+  Mainos-, esittely- ja tapahtumavideot yrityksille ja organisaatioille.
+  Suunnittelu, kuvaus ja editointi samasta kädestä. Jyväskylästä koko Suomeen.
+eyebrow: Yrityksille ja organisaatioille
+heroTitle: Video, joka kertoo mitä teette.
+heroText: >-
+  Mainokset, esittelyvideot ja tapahtumakoosteet suunnittelusta valmiiseen
+  videoon. Yksi tekijä, selkeä hinta ja elokuvallinen ote.
+services:
+  - yritysvideo
+  - tapahtumavideo
+  - kiinteisto
+videosHeading: Esimerkkejä
+videos:
+  - VQMspQF6A_M
+  - lFAp9xn3WGU
+  - ZU-CjSIXnC0
+  - p_IRrpFw7zM
+pointsHeading: Miksi minä
+points:
+  - title: Kaikki samasta kädestä
+    text: >-
+      Suunnittelu, käsikirjoitus, kuvaus ja editointi. Yksi yhteyshenkilö koko
+      projektin ajan.
+  - title: Tarina edellä
+    text: 'Lyhytelokuvatausta näkyy: video kertoo jotain, eikä vain näytä hyvältä.'
+  - title: Ilmakuvaus mukana
+    text: Dronekuvat kuuluvat pakettiin, kun ne palvelevat videota.
+formService: yritysvideo
+heroVideo: /img/kansivideo.webm
+heroPoster: /img/kansivideo.jpg

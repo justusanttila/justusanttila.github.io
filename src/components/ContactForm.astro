@@ -4,7 +4,8 @@
  * Handles validation, EmailJS submission, status messages.
  * Update the data-emailjs-* attributes with real credentials.
  */
-import { contact } from '../data/content.js';
+import { getContactPage } from '../lib/content';
+const contact = await getContactPage();
 
 interface Props {
   service?: string;

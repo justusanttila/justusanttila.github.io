@@ -1,0 +1,32 @@
+# Landing page at /kuvaaja. src/content.config.ts describes every field.
+order: 4
+pageTitle: Elokuvakuvaaja (DP) – Justus Anttila
+metaDescription: >-
+  Justus Anttila on elokuvakuvaaja (DP) Jyväskylästä. Kuvaajaksi lyhytelokuviin,
+  musiikkivideoihin ja mainoksiin.
+eyebrow: Elokuvakuvaaja (DP)
+heroTitle: Kuvaaja tarinallesi.
+heroText: >-
+  Tulen kuvaajaksi lyhytelokuvaan, musiikkivideoon tai mainokseen. Suunnittelen
+  kuvakerronnan ohjaajan kanssa ja vastaan kuvasta kuvauspäivinä.
+services:
+  - dp
+videosHeading: Lyhytelokuvia
+videos:
+  - tRztWATosW0
+  - 2kdkR3WONfo
+  - U69ruqeYK58
+  - il0ERFnr500
+  - LBkamNWOtSw
+  - pdSqCGR8epU
+pointsHeading: Työskentely
+points:
+  - title: Ohjaajan visio edellä
+    text: Kuvakerronta suunnitellaan yhdessä ennen kuvauksia.
+  - title: Vuodesta 2020
+    text: Lyhytelokuvia, musiikkivideoita ja mainoksia.
+  - title: Koko Suomi
+    text: Asun Jyväskylässä ja matkustan produktioihin matalalla kynnyksellä.
+formService: dp
+heroVideo: /img/kansivideo.webm
+heroPoster: /img/kansivideo.jpg

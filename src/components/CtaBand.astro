@@ -1,5 +1,6 @@
 ---
-import { home } from '../data/content.js';
+import { getHome } from '../lib/content';
+const home = await getHome();
 
 interface Props {
   heading?: string;

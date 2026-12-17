@@ -1,6 +1,8 @@
 ---
-import { meta, nav } from '../data/content.js';
-import { landings } from '../data/landings.js';
+import { getSite, getLandings } from '../lib/content';
+const meta = await getSite();
+const { nav } = meta;
+const landings = await getLandings();
 const year = new Date().getFullYear();
 ---
 

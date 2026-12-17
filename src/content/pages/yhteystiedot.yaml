@@ -1,0 +1,40 @@
+# The /yhteystiedot page and the contact form on the landing pages.
+# serviceOptions values match the ids in src/content/services/.
+pageTitle: Yhteystiedot – Justus Anttila
+metaDescription: >-
+  Pyydä tarjous kuvauksesta tai videotuotannosta. Sähköposti
+  info@justusanttila.fi. Vastaan yleensä 1–2 arkipäivän sisällä.
+heading: Kerro projektistasi
+intro: >-
+  Kerro kuka olet, millaista videota tarvitset ja alustava ajankohta. Vastaan
+  yleensä 1–2 arkipäivän sisällä.
+tips:
+  - Mihin video tulee (verkkosivut, some, tapahtuma, julkaisu)?
+  - Toivottu pituus ja valmistumispäivä
+  - Kuvauspaikka ja arvio budjetista, jos sellainen on
+tipsHeading: Hyvä tietää tarjousta varten
+formSubmit: Lähetä
+formSuccess: Viesti lähetetty! Otan yhteyttä pian.
+formError: Virhe lähetyksessä. Yritä uudelleen tai lähetä sähköpostilla.
+labels:
+  name: Nimi
+  email: Sähköposti
+  service: Palvelutyyppi
+  message: Viesti
+serviceOptions:
+  - value: ''
+    label: Valitse palvelu...
+  - value: dp
+    label: Kuvaajaksi produktioon (DP)
+  - value: yritysvideo
+    label: Yritys-, mainos- tai tapahtumavideo
+  - value: musiikkivideo
+    label: Musiikkivideo
+  - value: haavideo
+    label: Häävideo
+  - value: kiinteisto
+    label: Kiinteistövideo
+  - value: oma
+    label: Oma video
+  - value: muu
+    label: Muu

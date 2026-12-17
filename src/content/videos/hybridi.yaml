@@ -1,0 +1,22 @@
+# Video category "HybridiSpeksi" on /tyot. src/content.config.ts describes every field.
+order: 7
+label: HybridiSpeksi
+archive: true
+heading: HybridiSpeksi
+intro: >-
+  HybridiSpeksi on luonnontieteiden ja tekniikan tiedekunnan opiskelijoiden
+  speksi – eräänlaista opiskelijateatteria. Olen tehnyt heille useita videoita
+  ja ollut muutenkin mukana toiminnassa.
+items:
+  - id: fmCjxaopc-E
+    title: HS2019 Teaseri
+    description: Teaseri HybridiSpeksi 2019 -esityksestä.
+  - id: RRqUhaG_E9s
+    title: HS2019 Traileri
+    description: Traileri HybridiSpeksi 2019 -esityksestä.
+  - id: nQqhkyH5Tbk
+    title: HS2020 Teaseri
+    description: Teaseri HybridiSpeksi 2020 -esityksestä.
+  - id: rtUkmookmh8
+    title: HS2020 Traileri
+    description: Traileri HybridiSpeksi 2020 -esityksestä.

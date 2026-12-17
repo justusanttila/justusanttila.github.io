@@ -1,5 +1,5 @@
 ---
-import { meta, nav } from '../data/content.js';
+import { getSite } from '../lib/content';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
 import VideoModal from '../components/VideoModal.astro';
@@ -12,6 +12,8 @@ interface Props {
   hideLogoAtTop?: boolean;
 }
 
+const meta = await getSite();
+const { nav } = meta;
 const { title, description, overlayNav = false, hideLogoAtTop = false } = Astro.props;
 const cleanPath = Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '/');
 const canonical = new URL(cleanPath, meta.siteUrl).href;

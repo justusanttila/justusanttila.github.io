@@ -1,23 +1,24 @@
 ---
 /**
- * Standalone landing pages, one per entry in data/landings.js.
+ * Standalone landing pages, one per entry in src/content/landings/.
  */
 import BaseLayout from '../layouts/BaseLayout.astro';
 import VideoThumb from '../components/VideoThumb.astro';
 import ProcessSteps from '../components/ProcessSteps.astro';
 import FaqAccordion from '../components/FaqAccordion.astro';
 import ContactForm from '../components/ContactForm.astro';
-import { landings } from '../data/landings.js';
-import { getVideosById } from '../data/videos.js';
-import { services, faq } from '../data/pricing.js';
-import { meta } from '../data/content.js';
+import { getLandings, getVideosById, getServices, getServicesPage, getSite } from '../lib/content';
 
-export function getStaticPaths() {
+export async function getStaticPaths() {
+  const landings = await getLandings();
   return landings.map((l) => ({ params: { landing: l.slug }, props: { page: l } }));
 }
 
 const { page } = Astro.props;
-const vids = getVideosById(page.videos);
+const meta = await getSite();
+const services = await getServices();
+const { faq } = await getServicesPage();
+const vids = await getVideosById(page.videos);
 const svc = page.services.map((id) => services.find((s) => s.id === id)).filter(Boolean);
 const first = vids[0];
 ---

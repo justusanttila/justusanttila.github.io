@@ -3,8 +3,10 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import ProcessSteps from '../../components/ProcessSteps.astro';
 import FaqAccordion from '../../components/FaqAccordion.astro';
 import CtaBand from '../../components/CtaBand.astro';
-import { services as page } from '../../data/content.js';
-import { services, faq } from '../../data/pricing.js';
+import { getServicesPage, getServices } from '../../lib/content';
+const page = await getServicesPage();
+const { faq } = page;
+const services = await getServices();
 ---
 
 <BaseLayout title={page.pageTitle} description={page.metaDescription}>

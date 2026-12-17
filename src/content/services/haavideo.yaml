@@ -1,0 +1,15 @@
+# Service "Häävideot". The file name is its id and its anchor on /palvelut
+# (/palvelut#haavideo). src/content.config.ts describes every field.
+order: 5
+title: Häävideot
+price: Alk. 1000€ (sis. alv)
+summary: Hääpäivänne parhaat hetket noin 5–10 minuutin elokuvana.
+description: >-
+  Kuvaan päivän vihkimisestä juhlan loppuun ja teen hääpäivänne parhaista
+  hetkistä noin 5–10 minuutin mittaisen koosteen haluamallanne taustamusiikilla.
+includes:
+  - Kuvaus vihkimisestä juhlan loppuun
+  - 5–10 min kooste
+  - Valitsemanne musiikki
+workCategory: haavideot
+home: true

@@ -1,0 +1,54 @@
+# The home page's text. Featured videos come from src/content/videos/
+# (featured), services from src/content/services/ (home: true).
+# showreel: a YouTube or Vimeo id; empty shows "Katso töitä" instead.
+# testimonials: { quote, name, role }; the section hides while empty.
+pageTitle: Justus Anttila – Elokuvakuvaaja (DP) ja videotuottaja
+metaDescription: >-
+  Justus Anttila on elokuvakuvaaja (DP) ja freelance-videotuottaja Jyväskylästä.
+  Lyhytelokuvat, musiikkivideot sekä yritys-, tapahtuma- ja häävideot.
+eyebrow: Elokuvakuvaaja (DP) · Videotuottaja
+heroTitle: Kuvaa, joka kertoo tarinan.
+heroText: >-
+  Kuvaan lyhytelokuvia ja musiikkivideoita, ja teen yrityksille ja tapahtumille
+  videoita samalla elokuvallisella otteella. Jyväskylästä koko Suomeen.
+heroShowreelCta: Katso showreel
+heroWorkCta: Katso töitä
+heroContactCta: Pyydä tarjous
+clientsHeading: Mukana olleet
+workHeading: Valitut työt
+workText: Lyhytelokuvia, musiikkivideoita, mainoksia ja tapahtumakoosteita.
+workCta: Kaikki työt
+servicesHeading: Mitä teen
+servicesCta: Kaikki palvelut ja hinnat
+whyHeading: Elokuvan otetta jokaiseen projektiin
+whyText: >-
+  Produktioissa toimin kuvaajana, omissa projekteissa hoidan suunnittelun,
+  kuvauksen ja editoinnin itse. Kummassakin tapauksessa kuva palvelee tarinaa,
+  ja yhteydenpito on suoraa ilman välikäsiä.
+whyPoints:
+  - title: Vuodesta 2020
+    text: Mainoksia, tapahtumia, musiikkivideoita ja lyhytelokuvia.
+  - title: Tarina edellä
+    text: >-
+      Lyhytelokuvatausta näkyy myös mainoksissa: video kertoo jotain, eikä vain
+      näytä hyvältä.
+  - title: Ilmakuvaus
+    text: Dronekuvat kuuluvat pakettiin, kun ne palvelevat videota.
+testimonialsHeading: Asiakkaat sanovat
+ctaHeading: Onko mielessä video?
+ctaText: >-
+  Kerro lyhyesti, mitä tarvitset ja milloin. Vastaan yleensä 1–2 arkipäivän
+  sisällä.
+ctaButton: Pyydä tarjous
+showreel:
+  platform: youtube
+  id: ''
+clients:
+  - Turun päivä
+  - Lemon ranta
+  - Merikarvian lukio
+  - HURMOX
+  - Vapausaste
+  - Bålder Quartet
+  - HybridiSpeksi
+testimonials: []

@@ -1,0 +1,12 @@
+# Service "Jotain muuta?". The file name is its id and its anchor on /palvelut
+# (/palvelut#muu). src/content.config.ts describes every field.
+order: 8
+title: Jotain muuta?
+price: Tarjouspyyntö
+summary: Lyhytelokuva, dokumentti tai jotain aivan muuta.
+description: >-
+  Olen avoin keskustelemaan muunkinlaisista videoista. Lyhytelokuvat ovat
+  minulle erityisen lähellä sydäntä.
+includes: []
+workCategory: lyhytelokuvat
+custom: true

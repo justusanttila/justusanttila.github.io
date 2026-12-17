@@ -1,0 +1,15 @@
+# Service "Yritys- ja mainosvideot". The file name is its id and its anchor on /palvelut
+# (/palvelut#yritysvideo). src/content.config.ts describes every field.
+order: 2
+title: Yritys- ja mainosvideot
+price: Alk. 900€ (+alv)
+summary: >-
+  Mainokset, esittelyvideot ja somesisältö, jotka kertovat mitä teette ja miksi
+  se kannattaa.
+description: Kuvaamisen lisäksi hoidan suunnittelun ja käsikirjoituksen toiveidenne mukaan.
+includes:
+  - Suunnittelu ja käsikirjoitus
+  - Kuvaus ja ilmakuvaus
+  - Editointi, musiikit ja grafiikat
+workCategory: yritysvideot
+home: true

@@ -1,7 +1,9 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import CtaBand from '../../components/CtaBand.astro';
-import { about, meta } from '../../data/content.js';
+import { getAboutPage, getSite } from '../../lib/content';
+const about = await getAboutPage();
+const meta = await getSite();
 ---
 
 <BaseLayout title={about.pageTitle} description={about.metaDescription}>

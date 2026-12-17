@@ -1,0 +1,9 @@
+# Video category "Häävideot" on /tyot. src/content.config.ts describes every field.
+order: 4
+label: Häävideot
+heading: Häävideot
+intro: Hääpäivän parhaat hetket elokuvana.
+items:
+  - id: 1zE0N9esQes
+    title: Victoria ja Kinu
+    description: Häävideo Victorian ja Kinun hääpäivästä.

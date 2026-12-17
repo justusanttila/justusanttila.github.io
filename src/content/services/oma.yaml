@@ -1,0 +1,13 @@
+# Service "Oma video". The file name is its id and its anchor on /palvelut
+# (/palvelut#oma). src/content.config.ts describes every field.
+order: 7
+title: Oma video
+price: 250€ (sis. alv)
+summary: Parin tunnin kuvaussessio ja puolen minuutin video.
+description: >-
+  Sisältää parin tunnin kuvaussession ja siitä muodostetun puolen minuutin
+  videon taustamusiikilla. Sopii esimerkiksi harrastukseen, lahjaksi tai someen.
+includes:
+  - Noin 2 h kuvaus
+  - 30 s video
+  - Taustamusiikki

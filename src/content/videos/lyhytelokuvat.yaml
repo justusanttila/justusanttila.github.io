@@ -1,0 +1,40 @@
+# Video category "Lyhytelokuvat" on /tyot. src/content.config.ts describes every field.
+order: 1
+label: Lyhytelokuvat
+heading: Lyhytelokuvat
+intro: Tarinan voi kertoa myös lyhyessä ajassa.
+items:
+  - id: tRztWATosW0
+    title: Menneisyyden Säröt
+    description: >-
+      Salaperäinen kutsu kokoaa joukon nuoria aikuisia mökille viikonloppua
+      viettämään. Viikonlopun aikana vanhat ihmissuhteet, käsittelemätön suru ja
+      menneisyyden ristiriidat alkavat nousta pintaan. Jokaisen on kohdattava,
+      mitä on yrittänyt vältellä ja päättämään, jatkaako eteenpäin vai jääkö
+      kiinni menneeseen.
+    featured: 1
+  - id: 2kdkR3WONfo
+    title: Kuulustelu
+    featured: 3
+    description: >-
+      Tuntematon nainen on hyökännyt rikollisporukan kimppuun ja hänet on
+      vangittu. Kuka hän oikein on ja miksi hän on lähtenyt tappelemaan
+      rikollisten kanssa?
+  - id: U69ruqeYK58
+    title: Vuosisadan bileet
+    description: >-
+      Draamaa ja komediaa bileissä. Nuoren tytön vanhemmat lähtevät lomalle,
+      joten tyttö päättää tietenkin kutsua kaverinsa bileisiin. Kaikki ei
+      kuitenkaan ole, miltä näyttää.
+  - id: dPR-NBE5b6E
+    title: Mies ja tikkaat
+    description: Absurdi lyhytelokuva miehestä ja tikkaista.
+  - id: il0ERFnr500
+    title: Luomisen tuska
+    description: Lyhytelokuva luovuudesta ja turhautumisesta.
+  - id: tFCdjlcJC9g
+    title: Eksyksissä Yo-kylässä
+    description: Komedia ylioppilaskylässä eksymisestä.
+  - id: LBkamNWOtSw
+    title: Ritari ja varas
+    description: Toimintavetoinen lyhytelokuva ritarista ja varkaasta.

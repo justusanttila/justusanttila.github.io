@@ -3,11 +3,12 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import VideoThumb from '../components/VideoThumb.astro';
 import ProcessSteps from '../components/ProcessSteps.astro';
 import CtaBand from '../components/CtaBand.astro';
-import { home, clients, testimonials } from '../data/content.js';
-import { getFeaturedVideos, showreel } from '../data/videos.js';
-import { services } from '../data/pricing.js';
+import { getHome, getFeaturedVideos, getServices } from '../lib/content';
 
-const featured = getFeaturedVideos().slice(0, 6);
+const home = await getHome();
+const { clients, testimonials, showreel } = home;
+const services = await getServices();
+const featured = (await getFeaturedVideos()).slice(0, 6);
 const homeServices = services.filter((s) => s.home);
 const hasShowreel = Boolean(showreel.id);
 ---

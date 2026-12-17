@@ -1,0 +1,13 @@
+# Service "Kiinteistövideot". The file name is its id and its anchor on /palvelut
+# (/palvelut#kiinteisto). src/content.config.ts describes every field.
+order: 6
+title: Kiinteistövideot
+price: 450€ (+alv)
+summary: Ilmakuvat ja tilat lyhyeksi myyntivideoksi.
+description: >-
+  Sisältää ilmakuvauksen kiinteistöstä sekä eri tilojen kuvaamisen. Lopullinen
+  video puolesta minuutista pariin minuuttiin sopivalla taustamusiikilla.
+includes:
+  - Ilmakuvaus
+  - Tilojen kuvaus
+  - 0,5–2 min video

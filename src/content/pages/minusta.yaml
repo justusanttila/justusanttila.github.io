@@ -1,0 +1,25 @@
+# The /minusta page.
+# gallery: { src, alt } photos, e.g. src: /img/kuvat/kuvaus-1.jpg; hidden while empty.
+pageTitle: Minusta – Justus Anttila
+metaDescription: >-
+  Justus Anttila on jyväskyläläinen elokuvakuvaaja (DP) ja videotuottaja, joka
+  on kuvannut lyhytelokuvia, musiikkivideoita, mainoksia ja tapahtumia vuodesta
+  2020.
+heading: Hei, olen Justus
+lead: Elokuvakuvaaja (DP) ja freelance-videotuottaja Jyväskylästä.
+paragraphs:
+  - >-
+    Olen tehnyt kuvaustöitä vuodesta 2020. Matkan varrella on syntynyt
+    lyhytelokuvia, musiikkivideoita, mainosvideoita, tapahtumakoosteita ja
+    häävideoita.
+  - >-
+    Lyhytelokuvien parissa opin, että hyvä video kertoo tarinan. Sama ajattelu
+    kulkee mukana jokaisessa työssä, oli kyse sitten yrityksen mainoksesta tai
+    bändin musiikkivideosta.
+  - >-
+    Elokuvaproduktioissa toimin kuvaajana (DP). Yritysten ja artistien
+    projekteissa teen kaiken itse: suunnittelen, kuvaan ja editoin. Asiakas saa
+    yhden yhteyshenkilön, ja kulut pysyvät kurissa ilman että laadusta tarvitsee
+    tinkiä.
+  - Asun Jyväskylässä, mutta matkustan kuvauksiin minne päin Suomea tahansa.
+gallery: []

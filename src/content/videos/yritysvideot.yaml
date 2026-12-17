@@ -1,0 +1,20 @@
+# Video category "Yritysvideot" on /tyot. src/content.config.ts describes every field.
+order: 3
+label: Yritysvideot
+heading: Yritysvideot
+intro: Tekemiäni mainosvideoita eri yritysasiakkaille.
+items:
+  - id: VQMspQF6A_M
+    title: Turun päivä 2025
+    description: Tapahtumakooste Turun päivän 2025 tunnelmista.
+    featured: 4
+  - id: p_IRrpFw7zM
+    title: Turun päivä 2024
+    description: Tapahtumakooste Turun päivän 2024 tunnelmista.
+  - id: lFAp9xn3WGU
+    title: Lemon ranta
+    description: Mainosvideo Lemon rannalle.
+    featured: 6
+  - id: ZU-CjSIXnC0
+    title: Merikarvian lukio
+    description: Mainosvideo Merikarvian lukiolle.

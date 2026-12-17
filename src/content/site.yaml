@@ -1,0 +1,25 @@
+# Site-wide settings: business details in the footer, metadata and the
+# contact page, and the navigation.
+siteName: Videotuotanto Justus Anttila
+siteUrl: https://justusanttila.fi
+email: info@justusanttila.fi
+city: Jyväskylä
+postalCode: '40500'
+businessId: 3158053-8
+youtubeUrl: https://www.youtube.com/channel/UCig1_rJ-hfGG3bxtLcEuC_Q
+instagramUrl: https://www.instagram.com/justus.anttila/
+nav:
+  links:
+    - href: /tyot
+      label: Työt
+    - href: /palvelut
+      label: Palvelut
+    - href: /minusta
+      label: Minusta
+    - href: /yhteystiedot
+      label: Yhteystiedot
+  cta:
+    href: /yhteystiedot
+    label: Pyydä tarjous
+  menuAriaLabel: Valikko
+  skipLink: Hyppää pääsisältöön

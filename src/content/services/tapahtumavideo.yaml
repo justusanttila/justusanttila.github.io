@@ -1,0 +1,15 @@
+# Service "Tapahtumavideot". The file name is its id and its anchor on /palvelut
+# (/palvelut#tapahtumavideo). src/content.config.ts describes every field.
+order: 3
+title: Tapahtumavideot
+price: Alk. 900€ (+alv)
+summary: Tunnelmalliset koosteet festivaaleista, juhlista ja yritystapahtumista.
+description: >-
+  Kuvaan tapahtuman tunnelman ja tärkeimmät hetket ja teen niistä koosteen, joka
+  toimii seuraavan vuoden markkinoinnissa.
+includes:
+  - Kuvaus koko tapahtuman ajan
+  - Tunnelmallinen kooste
+  - Musiikit ja grafiikat
+workCategory: yritysvideot
+home: true

@@ -1,0 +1,18 @@
+# Video category "Suomen Sisällöntuotanto" on /tyot. src/content.config.ts describes every field.
+order: 6
+label: Suomen Sisällöntuotanto
+archive: true
+heading: Suomen Sisällöntuotanto
+intro: >-
+  Vuonna 2021 tein Suomen Sisällöntuotannolle töitä freelancerina. Heiltä
+  tulivat sarjoille ideat, asiakkaat ja käsikirjoitukset. Valitettavasti
+  kyseinen firma meni koronan vuoksi konkurssiin. Olen ollut kuvaamassa ja
+  editoimassa useita heidän somesarjoistaan ja tehnyt näiden intro-osuudet ja
+  grafiikat.
+items:
+  - id: SfBbMewRxnI
+    title: Norsupartio
+    description: Somesarja Norsupartiosta.
+  - id: KYWtQO8sliQ
+    title: Sokkotreffit Willassa
+    description: Somesarja sokkotrefeistä Willassa.

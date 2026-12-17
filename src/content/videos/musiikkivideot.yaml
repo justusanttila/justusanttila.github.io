@@ -1,0 +1,29 @@
+# Video category "Musiikkivideot" on /tyot. src/content.config.ts describes every field.
+order: 2
+label: Musiikkivideot
+heading: Musiikkivideot
+intro: Perinteikäs tai vähän erikoisempi musiikkivideo.
+items:
+  - id: pdSqCGR8epU
+    title: HURMOX - Kiirekiire
+    description: Energinen biisi ja musiikkivideo arjen kiireestä.
+    featured: 2
+  - id: ztX8xv-4Yys
+    title: Vapausaste – Olet ihminen
+    description: Musiikkivideo Vapausasteen kappaleelle Olet ihminen.
+  - id: EpbMHqssn0k
+    title: Jessica ja Bålder – Jouluna
+    description: >-
+      Jouluinen musiikkivideo, jossa Jessica ja Bålder Quartet yhdistävät
+      voimansa.
+  - id: puMBpccmGBA
+    title: Bålder Quartet – La Folia
+    description: >-
+      Klassinen musiikkivideo Bålder Quartetille Vivaldin La Folia
+      -sävellyksestä.
+    featured: 5
+  - id: XWU9Gp-FiDU
+    title: Bålder Quartet – Verano Porteño
+    description: >-
+      Toinen klassinen musiikkivideo Bålder Quartetille tällä kertaa kappaleena
+      Piazzollan Verano Porteño eli kesä. Tästä tehtiin myös muut vuodenajat.

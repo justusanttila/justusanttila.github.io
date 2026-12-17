@@ -1,0 +1,54 @@
+# The /palvelut page, and the FAQ and process steps it shares with the
+# landing pages. The services come from src/content/services/.
+pageTitle: Palvelut ja hinnat – Justus Anttila
+metaDescription: >-
+  Kuvaajaksi produktioon (DP) sekä videotuotanto: yritys- ja mainosvideot,
+  tapahtumavideot, musiikkivideot, häävideot ja kiinteistövideot.
+heading: Palvelut ja hinnat
+intro: >-
+  Tulen kuvaajaksi produktioosi tai teen videon alusta loppuun. Videotuotannon
+  hinnat sisältävät suunnittelun, kuvauksen, editoinnin, perusgrafiikat ja
+  musiikit.
+faqHeading: Usein kysyttyä
+ctaButton: Kysy tarjous
+process:
+  heading: Näin projekti etenee
+  steps:
+    - title: Kartoitus
+      text: >-
+        Kerro mitä tarvitset ja mihin videota käytetään. Ehdotan toteutustavan
+        ja teen tarjouksen.
+    - title: Suunnittelu
+      text: >-
+        Sovitaan sisältö, kuvauspaikat ja aikataulu. Tarvittaessa kirjoitan
+        käsikirjoituksen.
+    - title: Kuvaus
+      text: >-
+        Kuvaan itse, tarvittaessa myös ilmasta. Matkustan matalalla kynnyksellä
+        ympäri Suomen.
+    - title: Editointi ja toimitus
+      text: >-
+        Editoin videon, lisään musiikit ja grafiikat. Valmis video yleensä 1–3
+        viikossa.
+faq:
+  - question: Mitä hinnat sisältävät?
+    answer: >-
+      Hinnat sisältävät kuvauksen, editoinnin, perusgrafiikat ja musiikit.
+      Tarvittaessa myös käsikirjoittamisen. Hoidan siis kaiken alusta loppuun.
+  - question: Voiko hintaa neuvotella?
+    answer: >-
+      Kyllä, erityisesti pidemmille projekteille tai useammalle videolle. Moni
+      asia voi vaikuttaa hintaan, joten kerro tarpeistasi yhteydenotossa, niin
+      teen tarjouksen.
+  - question: Kuinka kauan editointi kestää?
+    answer: >-
+      Yleensä noin 1–3 viikkoa kuvausten jälkeen riippuen projektin laajuudesta.
+      Kerron arvioidun aikataulun aina ennen projektin aloittamista.
+  - question: Missä kuvaat?
+    answer: >-
+      Asun Jyväskylässä, mutta matkustan matalalla kynnyksellä minne päin
+      tahansa. Matkakulut lisätään yli 50 km matkoille.
+  - question: Saanko käyttää omaa musiikkia?
+    answer: >-
+      Kyllä, voit käyttää omaa musiikkia tai ehdottaa biisiä. Hoidan myös
+      tekijänoikeudet tarvittaessa.

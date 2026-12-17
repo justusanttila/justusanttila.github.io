@@ -1,0 +1,16 @@
+# Service "Kuvaajaksi produktioon (DP)". The file name is its id and its anchor on /palvelut
+# (/palvelut#dp). src/content.config.ts describes every field.
+order: 1
+title: Kuvaajaksi produktioon (DP)
+price: Päivähinta tarjouksen mukaan
+summary: Kuvaajaksi lyhytelokuviin, musiikkivideoihin ja mainoksiin.
+description: >-
+  Tulen kuvaajaksi (DP) elokuva-, musiikkivideo- tai mainosproduktioon.
+  Suunnittelen kuvakerronnan ja kuvaustyylin yhdessä ohjaajan kanssa ja vastaan
+  kuvasta kuvauspäivinä.
+includes:
+  - Kuvakerronnan suunnittelu ohjaajan kanssa
+  - Kuvaus kuvauspäivinä
+  - Kalusto sopimuksen mukaan
+workCategory: lyhytelokuvat
+home: true

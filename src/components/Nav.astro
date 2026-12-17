@@ -2,7 +2,8 @@
 /**
  * Nav.astro — Fixed header. Transparent over the home hero, solid after scrolling.
  */
-import { nav } from '../data/content.js';
+import { getSite } from '../lib/content';
+const { nav } = await getSite();
 
 interface Props {
   overlay?: boolean;

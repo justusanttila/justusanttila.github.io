@@ -1,0 +1,22 @@
+# Video category "Tyylivideot" on /tyot. src/content.config.ts describes every field.
+order: 5
+label: Tyylivideot
+archive: true
+heading: Tyylivideot
+intro: Esimerkkejä siitä, minkä tyylistä materiaalia pystyn tuottamaan.
+items:
+  - id: lPNuScLXPxQ
+    title: Frozen day
+    description: Tyylivideo talvisessa maisemassa.
+  - id: KaGq6oV4rOI
+    title: Koiran elämää
+    description: Tyylivideo koiran arjesta.
+  - id: L6q9L16jB00
+    title: Drone
+    description: Ilmakuvausdemo dronella.
+  - id: MfwuvPpw99E
+    title: Tanssivideo
+    description: Tyylivideo tanssin maailmasta.
+  - id: 3-sy1SEG1rg
+    title: Kimalaiset on söpöjä
+    description: Makrokuvausvideo kimalaisista.
