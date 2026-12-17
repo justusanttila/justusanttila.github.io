@@ -313,10 +313,10 @@ const hasShowreel = Boolean(showreel.id);
      moving, then settles with a strong ease-out. */
   .hero-in {
     opacity: 0;
-    transform: translateX(-32px);
+    transform: translateX(-24px);
     animation:
-      heroMove 1.1s cubic-bezier(0.16, 1, 0.3, 1) var(--d, 0s) forwards,
-      heroFade 0.4s linear var(--d, 0s) forwards;
+      heroMove 1.6s cubic-bezier(0.16, 1, 0.3, 1) var(--d, 0s) forwards,
+      heroFade 0.5s linear var(--d, 0s) forwards;
   }
   @keyframes heroMove { to { transform: none; } }
   @keyframes heroFade { to { opacity: 1; } }
