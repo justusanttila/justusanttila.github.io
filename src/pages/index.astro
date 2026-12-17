@@ -84,12 +84,12 @@ const hasShowreel = Boolean(showreel.id);
         if (useVideo) {
           wrap.classList.add('use-video');
           v.hidden = false;
-          v.playbackRate = 1.8;
+          v.playbackRate = 1.3;
         }
 
         function play() {
           if (!useVideo) return;
-          v.playbackRate = 1.8;
+          v.playbackRate = 1.3;
           var p = v.play();
           if (p && p.catch) p.catch(function () { wrap.classList.remove('use-video'); v.hidden = true; });
         }
@@ -99,7 +99,7 @@ const hasShowreel = Boolean(showreel.id);
         // Start big and centred on screen.
         var r = wrap.getBoundingClientRect();
         var vw = window.innerWidth, vh = window.innerHeight;
-        var scale = Math.min(vw * 0.82, 1000) / r.width;
+        var scale = Math.min(vw * 0.6, 720) / r.width;
         var tx = vw / 2 - (r.left + r.width / 2);
         var ty = vh / 2 - (r.top + r.height / 2);
         wrap.style.transform = 'translate(' + tx + 'px,' + ty + 'px) scale(' + scale + ')';
@@ -109,9 +109,9 @@ const hasShowreel = Boolean(showreel.id);
         function finish() {
           if (done) return;
           done = true;
-          wrap.style.transition = 'transform 1s cubic-bezier(0.65, 0, 0.35, 1)';
+          wrap.style.transition = 'transform 1.2s cubic-bezier(0.65, 0, 0.35, 1)';
           wrap.style.transform = 'none';
-          setTimeout(function () { hero.classList.add('intro-done'); }, 450);
+          setTimeout(function () { hero.classList.add('intro-done'); }, 550);
           ['scroll', 'wheel', 'touchmove', 'keydown'].forEach(function (ev) {
             window.removeEventListener(ev, finish);
           });
@@ -119,9 +119,9 @@ const hasShowreel = Boolean(showreel.id);
 
         if (useVideo) {
           v.addEventListener('ended', finish);
-          setTimeout(finish, 3500); // in case the video stalls
+          setTimeout(finish, 4500); // in case the video stalls
         } else {
-          setTimeout(finish, 1100); // after the SVG wipe
+          setTimeout(finish, 1500); // after the SVG wipe
         }
         ['scroll', 'wheel', 'touchmove', 'keydown'].forEach(function (ev) {
           window.addEventListener(ev, finish, { passive: true });
@@ -278,7 +278,7 @@ const hasShowreel = Boolean(showreel.id);
   .hero-sig { transform-origin: center; will-change: transform; }
   .sig-svg {
     clip-path: inset(0 100% 0 0);
-    animation: sigWrite 1s cubic-bezier(0.65, 0, 0.35, 1) 0.15s forwards;
+    animation: sigWrite 1.3s cubic-bezier(0.65, 0, 0.35, 1) 0.15s forwards;
   }
   /* Intro: hide until placed, hold the hero text until the name is in place */
   .hero[data-intro]:not(.sig-placed) .hero-sig { visibility: hidden; }
