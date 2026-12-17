@@ -44,9 +44,9 @@ const hasShowreel = Boolean(showreel.id);
         </video>
       </div>
       <p class="eyebrow hero-in" style="--d:0s">{home.eyebrow}</p>
-      <h1 class="hero-title hero-in" style="--d:0.35s">{home.heroTitle}</h1>
-      <p class="lead hero-in" style="--d:0.7s">{home.heroText}</p>
-      <div class="hero-actions hero-in" style="--d:1.05s">
+      <h1 class="hero-title hero-in" style="--d:0.18s">{home.heroTitle}</h1>
+      <p class="lead hero-in" style="--d:0.36s">{home.heroText}</p>
+      <div class="hero-actions hero-in" style="--d:0.54s">
         {hasShowreel ? (
           <button type="button" class="btn btn-ghost"
                   data-video-id={showreel.id}
@@ -112,11 +112,9 @@ const hasShowreel = Boolean(showreel.id);
           done = true;
           wrap.style.transition = 'transform 0.85s cubic-bezier(0.7, 0, 0.2, 1)';
           wrap.style.transform = 'none';
-          // "Sliiide, tap tap tap": the name glides in, and its landing
-          // sets off the hero lines one by one in a quick rhythm.
-          var reveal = function () { hero.classList.add('intro-done'); };
-          wrap.addEventListener('transitionend', reveal, { once: true });
-          setTimeout(reveal, 950); // fallback
+          // "Sliiide, tap tap tap": the name glides in, and as it lands
+          // the hero lines follow one by one.
+          setTimeout(function () { hero.classList.add('intro-done'); }, 600);
           ['scroll', 'wheel', 'touchmove', 'keydown'].forEach(function (ev) {
             window.removeEventListener(ev, finish);
           });
