@@ -1,6 +1,6 @@
 /**
  * landings.js — Standalone landing pages to share with a specific audience.
- * Each entry becomes a page at /<slug>/ (e.g. justusanttila.fi/yrityksille/).
+ * Each entry becomes a page at /<slug> (e.g. justusanttila.fi/yrityksille).
  *
  *   services:   ids from pricing.js shown with prices
  *   videos:     video ids from videos.js, in this order (first one = "Katso esimerkki")

@@ -2,11 +2,11 @@
  * pricing.js — Edit this file to update services, prices and FAQ.
  *
  * Each service:
- *   id:        also used as the anchor on /palvelut/ (e.g. /palvelut/#yritysvideo)
+ *   id:        also used as the anchor on /palvelut (e.g. /palvelut#yritysvideo)
  *   title:     service name
  *   price:     price text
  *   summary:   one line, shown on the home page
- *   description, includes: shown on /palvelut/
+ *   description, includes: shown on /palvelut
  *   workCategory: videos.js category shown as examples (optional)
  *   home:      true → shown on the home page
  */

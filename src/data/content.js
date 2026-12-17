@@ -16,12 +16,12 @@ export const meta = {
 
 export const nav = {
   links: [
-    { href: '/tyot/', label: 'Työt' },
-    { href: '/palvelut/', label: 'Palvelut' },
-    { href: '/minusta/', label: 'Minusta' },
-    { href: '/yhteystiedot/', label: 'Yhteystiedot' },
+    { href: '/tyot', label: 'Työt' },
+    { href: '/palvelut', label: 'Palvelut' },
+    { href: '/minusta', label: 'Minusta' },
+    { href: '/yhteystiedot', label: 'Yhteystiedot' },
   ],
-  cta: { href: '/yhteystiedot/', label: 'Pyydä tarjous' },
+  cta: { href: '/yhteystiedot', label: 'Pyydä tarjous' },
   menuAriaLabel: 'Valikko',
   skipLink: 'Hyppää pääsisältöön',
 };

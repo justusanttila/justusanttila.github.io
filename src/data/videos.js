@@ -6,14 +6,14 @@
  *   title:       Display title
  *   description: Short description shown under the video
  *   featured:    number → shown on the home page, lower number first (optional)
- *   poster:      own thumbnail image, e.g. '/img/tyot/turun-paiva.jpg' (optional)
+ *   poster:      own thumbnail image, e.g. '/img/tyotturun-paiva.jpg' (optional)
  *
- * Categories with archive: true are listed under "Arkisto" on /tyot/.
+ * Categories with archive: true are listed under "Arkisto" on /tyot.
  */
 
 /**
  * Showreel: YouTube or Vimeo video shown from the "Katso showreel" button.
- * Leave id empty until the showreel exists; the button then links to /tyot/.
+ * Leave id empty until the showreel exists; the button then links to /tyot.
  *   platform: 'youtube' | 'vimeo'
  */
 export const showreel = { platform: 'youtube', id: '' };

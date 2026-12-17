@@ -9,8 +9,8 @@ interface Props {
 }
 
 const { overlay = false } = Astro.props;
-const path = Astro.url.pathname;
-const isActive = (href: string) => path.startsWith(href);
+const path = Astro.url.pathname.replace(/\.html$/, '').replace(/\/$/, '');
+const isActive = (href: string) => path === href;
 ---
 
 <header class:list={['site-nav', { overlay }]} id="site-nav">
