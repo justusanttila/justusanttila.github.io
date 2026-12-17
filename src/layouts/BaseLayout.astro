@@ -9,9 +9,10 @@ interface Props {
   title: string;
   description: string;
   overlayNav?: boolean;
+  hideLogoAtTop?: boolean;
 }
 
-const { title, description, overlayNav = false } = Astro.props;
+const { title, description, overlayNav = false, hideLogoAtTop = false } = Astro.props;
 const cleanPath = Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '/');
 const canonical = new URL(cleanPath, meta.siteUrl).href;
 const ogImage = `${meta.siteUrl}/img/og-kansikuva.jpg`;
@@ -78,7 +79,7 @@ const ogImage = `${meta.siteUrl}/img/og-kansikuva.jpg`;
 </head>
 <body>
   <a href="#main-content" class="skip-link">{nav.skipLink}</a>
-  <Nav overlay={overlayNav} />
+  <Nav overlay={overlayNav} hideLogoAtTop={hideLogoAtTop} />
 
   <main id="main-content">
     <slot />

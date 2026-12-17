@@ -6,14 +6,15 @@ import { nav } from '../data/content.js';
 
 interface Props {
   overlay?: boolean;
+  hideLogoAtTop?: boolean;
 }
 
-const { overlay = false } = Astro.props;
+const { overlay = false, hideLogoAtTop = false } = Astro.props;
 const path = Astro.url.pathname.replace(/\.html$/, '').replace(/\/$/, '');
 const isActive = (href: string) => path === href;
 ---
 
-<header class:list={['site-nav', { overlay }]} id="site-nav">
+<header class:list={['site-nav', { overlay, 'has-sig': hideLogoAtTop }]} id="site-nav">
   <div class="nav-inner">
     <a href="/" class="logo" aria-label="Etusivu – Justus Anttila">
       <img src="/img/nimitekstisvg.svg" alt="Justus Anttila" width="120" height="40" />
@@ -68,7 +69,10 @@ const isActive = (href: string) => path === href;
     gap: 2rem;
   }
 
-  .logo img { height: 40px; width: auto; }
+  .logo img { height: 46px; width: auto; }
+  .logo { transition: opacity 0.4s ease; }
+  /* On the home page the big signature is in the hero; the small one appears after scrolling */
+  .site-nav.overlay.has-sig:not(.scrolled):not(.menu-open) .logo { opacity: 0; pointer-events: none; }
 
   nav { margin-left: auto; }
 

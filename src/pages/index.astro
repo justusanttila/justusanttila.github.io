@@ -12,7 +12,7 @@ const homeServices = services.filter((s) => s.home);
 const hasShowreel = Boolean(showreel.id);
 ---
 
-<BaseLayout title={home.pageTitle} description={home.metaDescription} overlayNav>
+<BaseLayout title={home.pageTitle} description={home.metaDescription} overlayNav hideLogoAtTop>
 
   <!-- Old single-page links (/#portfolio etc.) go to the new pages -->
   <script is:inline>
@@ -31,10 +31,31 @@ const hasShowreel = Boolean(showreel.id);
     <div class="hero-shade" aria-hidden="true"></div>
 
     <div class="wrap hero-content">
-      <p class="eyebrow hero-in" style="--d:0.1s">{home.eyebrow}</p>
-      <h1 class="hero-title hero-in" style="--d:0.2s">{home.heroTitle}</h1>
-      <p class="lead hero-in" style="--d:0.35s">{home.heroText}</p>
-      <div class="hero-actions hero-in" style="--d:0.5s">
+      <div class="hero-sig" id="hero-sig">
+        <img class="sig-svg" src="/img/nimitekstisvg.svg" alt="Justus Anttila" width="1091" height="462" />
+        <video class="sig-video" muted playsinline preload="auto" aria-hidden="true" hidden>
+          <source src="/img/tekstianimaatio.webm" type="video/webm" />
+        </video>
+      </div>
+      <script is:inline>
+        // The handwriting animation is a transparent WebM. Safari can't show WebM
+        // transparency, so it keeps the SVG signature with a wipe-in instead.
+        (function () {
+          var wrap = document.getElementById('hero-sig');
+          var v = wrap.querySelector('video');
+          var ua = navigator.userAgent;
+          var webkitOnly = /AppleWebKit/.test(ua) && !/Chrome|Chromium|Edg|OPR|Android/.test(ua);
+          if (webkitOnly || !v.canPlayType('video/webm; codecs="vp9"')) return;
+          wrap.classList.add('use-video');
+          v.hidden = false;
+          var p = v.play();
+          if (p && p.catch) p.catch(function () { wrap.classList.remove('use-video'); v.hidden = true; });
+        })();
+      </script>
+      <p class="eyebrow hero-in" style="--d:0.9s">{home.eyebrow}</p>
+      <h1 class="hero-title hero-in" style="--d:1s">{home.heroTitle}</h1>
+      <p class="lead hero-in" style="--d:1.15s">{home.heroText}</p>
+      <div class="hero-actions hero-in" style="--d:1.3s">
         {hasShowreel ? (
           <button type="button" class="btn btn-ghost"
                   data-video-id={showreel.id}
@@ -190,6 +211,20 @@ const hasShowreel = Boolean(showreel.id);
       linear-gradient(to right, rgba(10,10,10,0.6), transparent 70%);
   }
   .hero-content { position: relative; z-index: 2; }
+  /* Signature "writes" itself in from left to right */
+  .hero-sig {
+    width: clamp(220px, 30vw, 420px);
+    aspect-ratio: 1091 / 462;
+    margin: 0 0 1.5rem -0.5rem;
+    filter: drop-shadow(0 2px 18px rgba(0,0,0,0.5));
+  }
+  .hero-sig img, .hero-sig video { width: 100%; height: 100%; }
+  .sig-svg {
+    clip-path: inset(0 100% 0 0);
+    animation: sigWrite 1.4s cubic-bezier(0.65, 0, 0.35, 1) 0.15s forwards;
+  }
+  .hero-sig.use-video .sig-svg { display: none; }
+  @keyframes sigWrite { to { clip-path: inset(0 0 0 0); } }
   .hero-title {
     max-width: 13ch;
     font-size: clamp(3rem, 9vw, 7.5rem);
