@@ -28,6 +28,7 @@ const hasShowreel = Boolean(showreel.id);
       // Mark the hero for the intro before anything paints (skipped for reduced motion).
       if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
         document.currentScript.parentElement.setAttribute('data-intro', '');
+        document.documentElement.classList.add('intro-running'); // hides the top menu until the name lands
       }
     </script>
     <video class="hero-bg" autoplay loop muted playsinline preload="auto"
@@ -115,7 +116,10 @@ const hasShowreel = Boolean(showreel.id);
           wrap.style.transform = 'none';
           // "Sliiide, tap tap tap": the name glides in, and as it lands
           // the hero lines follow one by one.
-          setTimeout(function () { hero.classList.add('intro-done'); }, 700);
+          setTimeout(function () {
+            hero.classList.add('intro-done');
+            document.documentElement.classList.remove('intro-running');
+          }, 700);
           ['scroll', 'wheel', 'touchmove', 'keydown'].forEach(function (ev) {
             window.removeEventListener(ev, finish);
           });

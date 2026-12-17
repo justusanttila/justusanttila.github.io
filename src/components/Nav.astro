@@ -99,6 +99,12 @@ const isActive = (href: string) => path === href;
     background: var(--accent);
   }
 
+  /* Home intro: menu fades in after the name animation */
+  nav, .nav-cta, .hamburger { transition: opacity 0.8s ease 0.3s; }
+  :global(html.intro-running) nav,
+  :global(html.intro-running) .nav-cta,
+  :global(html.intro-running) .hamburger { opacity: 0; transition: none; }
+
   .nav-cta { padding: 1rem 1.7rem; font-size: 0.72rem; }
   .nav-cta-mobile { display: none; }
 
