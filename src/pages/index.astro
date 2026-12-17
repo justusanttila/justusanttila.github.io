@@ -43,10 +43,10 @@ const hasShowreel = Boolean(showreel.id);
           <source src="/img/tekstianimaatio-60.webm" type="video/webm" />
         </video>
       </div>
-      <p class="eyebrow hero-in" style="--d:0.1s">{home.eyebrow}</p>
-      <h1 class="hero-title hero-in" style="--d:0.35s">{home.heroTitle}</h1>
-      <p class="lead hero-in" style="--d:0.6s">{home.heroText}</p>
-      <div class="hero-actions hero-in" style="--d:0.85s">
+      <p class="eyebrow hero-in" style="--d:0s">{home.eyebrow}</p>
+      <h1 class="hero-title hero-in" style="--d:0.1s">{home.heroTitle}</h1>
+      <p class="lead hero-in" style="--d:0.2s">{home.heroText}</p>
+      <div class="hero-actions hero-in" style="--d:0.3s">
         {hasShowreel ? (
           <button type="button" class="btn btn-ghost"
                   data-video-id={showreel.id}
@@ -112,7 +112,10 @@ const hasShowreel = Boolean(showreel.id);
           done = true;
           wrap.style.transition = 'transform 0.85s cubic-bezier(0.7, 0, 0.2, 1)';
           wrap.style.transform = 'none';
-          setTimeout(function () { hero.classList.add('intro-done'); }, 950);
+          // The name landing triggers the rest of the hero.
+          var reveal = function () { hero.classList.add('intro-done'); };
+          wrap.addEventListener('transitionend', reveal, { once: true });
+          setTimeout(reveal, 950); // fallback
           ['scroll', 'wheel', 'touchmove', 'keydown'].forEach(function (ev) {
             window.removeEventListener(ev, finish);
           });
@@ -310,7 +313,7 @@ const hasShowreel = Boolean(showreel.id);
   .hero-in {
     opacity: 0;
     transform: translateX(-24px);
-    animation: heroIn 1.5s var(--ease) var(--d, 0s) forwards;
+    animation: heroIn 1.3s var(--ease) var(--d, 0s) forwards;
   }
   @keyframes heroIn { to { opacity: 1; transform: none; } }
 
