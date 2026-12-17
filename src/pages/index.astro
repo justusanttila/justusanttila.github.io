@@ -311,12 +311,17 @@ const hasShowreel = Boolean(showreel.id);
   .hero .lead { color: rgba(242, 240, 236, 0.85); margin-bottom: 2.25rem; }
   .hero-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
 
+  /* "Tap": enters already at full speed (no ease-in), fades in quickly while
+     moving, then settles with a strong ease-out. */
   .hero-in {
     opacity: 0;
-    transform: translateX(-14px);
-    animation: heroIn 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) var(--d, 0s) forwards; /* short, snappy "tap" */
+    transform: translateX(-32px);
+    animation:
+      heroMove 0.6s cubic-bezier(0.16, 1, 0.3, 1) var(--d, 0s) forwards,
+      heroFade 0.22s linear var(--d, 0s) forwards;
   }
-  @keyframes heroIn { to { opacity: 1; transform: none; } }
+  @keyframes heroMove { to { transform: none; } }
+  @keyframes heroFade { to { opacity: 1; } }
 
   .hero-scroll {
     position: absolute;
