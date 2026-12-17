@@ -168,7 +168,7 @@ a:hover { color: var(--cta); }
   align-items: center;
   justify-content: center;
   gap: 0.6rem;
-  padding: 1.35rem 2.4rem 1.5rem;
+  padding: 1.15rem 2.6rem 2.35rem; /* extra bottom room: the stroke's solid body sits in its upper half */
   border: 0;
   /* Brush-stroke shape: the button colour shows through public/img/brush.png */
   -webkit-mask: url('/img/brush.png') center / 100% 100% no-repeat;
