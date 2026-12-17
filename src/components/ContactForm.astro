@@ -45,6 +45,12 @@ import { contact } from '../data/content.js';
     <span class="field-error" aria-live="polite"></span>
   </div>
 
+  <!-- Honeypot: hidden from people, bots that fill every field get caught -->
+  <div class="hp-field" aria-hidden="true">
+    <label for="website">Jätä tämä kenttä tyhjäksi</label>
+    <input type="text" id="website" name="website" tabindex="-1" autocomplete="off" />
+  </div>
+
   <div id="form-status" class="form-status" aria-live="polite"></div>
 
   <button type="submit" class="btn btn-primary submit-btn">
@@ -135,6 +141,14 @@ import { contact } from '../data/content.js';
     border: 1px solid rgba(255, 68, 68, 0.2);
   }
 
+  .hp-field {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+
   .submit-btn {
     align-self: flex-start;
     width: auto;
@@ -149,6 +163,10 @@ import { contact } from '../data/content.js';
     const templateId = form.dataset.emailjsTemplate;
     const statusEl = document.getElementById('form-status') as HTMLElement;
     const submitBtn = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+    const honeypot = form.querySelector<HTMLInputElement>('#website');
+    // People take more than a few seconds to fill the form; bots usually don't.
+    const MIN_FILL_MS = 3000;
+    let formReadyAt = Date.now();
 
     // Inline validation on blur/input
     form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>(
@@ -163,6 +181,14 @@ import { contact } from '../data/content.js';
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
       if (!validateAll()) return;
+
+      // Looks like a bot: pretend it worked, but send nothing.
+      if ((honeypot && honeypot.value !== '') || Date.now() - formReadyAt < MIN_FILL_MS) {
+        showStatus('success', form.dataset.successMsg ?? 'Viesti lähetetty!');
+        form.reset();
+        formReadyAt = Date.now();
+        return;
+      }
 
       const originalText = submitBtn.textContent ?? '';
       submitBtn.disabled = true;
@@ -209,6 +235,7 @@ import { contact } from '../data/content.js';
         }
         showStatus('success', form.dataset.successMsg ?? 'Viesti lähetetty!');
         form.reset();
+        formReadyAt = Date.now();
       } catch {
         showStatus('error', form.dataset.errorMsg ?? 'Virhe. Yritä uudelleen tai lähetä sähköpostilla.');
       } finally {
