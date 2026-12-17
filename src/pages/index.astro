@@ -109,7 +109,7 @@ const hasShowreel = Boolean(showreel.id);
         function finish() {
           if (done) return;
           done = true;
-          wrap.style.transition = 'transform 1.1s cubic-bezier(0.55, 0, 0.25, 1.12)';
+          wrap.style.transition = 'transform 0.85s cubic-bezier(0.7, 0, 0.2, 1)';
           wrap.style.transform = 'none';
           setTimeout(function () { hero.classList.add('intro-done'); }, 650);
           ['scroll', 'wheel', 'touchmove', 'keydown'].forEach(function (ev) {
@@ -119,7 +119,7 @@ const hasShowreel = Boolean(showreel.id);
 
         if (useVideo) {
           // Start gliding a moment before the writing ends, so the two overlap.
-          var LEAD = 0.6; // seconds of real time before the end
+          var LEAD = 0.3; // seconds of real time before the end
           v.addEventListener('timeupdate', function () {
             var dur = isFinite(v.duration) ? v.duration : 3.2;
             if ((dur - v.currentTime) / v.playbackRate <= LEAD) finish();
@@ -281,7 +281,7 @@ const hasShowreel = Boolean(showreel.id);
     filter: drop-shadow(0 2px 18px rgba(0,0,0,0.5));
   }
   .hero-sig img, .hero-sig video { width: 100%; height: 100%; }
-  .hero-sig { transform-origin: center; will-change: transform; }
+  .hero-sig { transform-origin: center; }
   .sig-svg {
     clip-path: inset(0 100% 0 0);
     animation: sigWrite 1.3s cubic-bezier(0.65, 0, 0.35, 1) 0.15s forwards;
