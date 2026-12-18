@@ -99,14 +99,31 @@ const ogImage = `${meta.siteUrl}/img/og-kansikuva.jpg`;
   <VideoModal />
 
   <script>
+    // Items that come into view together reveal top row first, 0.2s apart;
+    // items side by side in one row follow each other closely, 0.07s apart.
+    const ROW_GAP = 0.2;
+    const ITEM_GAP = 0.07;
+    let nextRowAt = 0;
     const io = new IntersectionObserver(
       (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('visible');
-            io.unobserve(entry.target);
-          }
+        const shown = entries
+          .filter((e) => e.isIntersecting)
+          .map((e) => ({ el: e.target as HTMLElement, top: Math.round(e.boundingClientRect.top), left: e.boundingClientRect.left }))
+          .sort((a, b) => a.top - b.top || a.left - b.left);
+        if (!shown.length) return;
+        // A row that comes into view right after another still waits its turn.
+        const now = performance.now() / 1000;
+        const base = Math.min(Math.max(0, nextRowAt - now), 0.6);
+        let row = -1;
+        let col = 0;
+        let rowTop = -Infinity;
+        shown.forEach(({ el, top }) => {
+          if (top - rowTop > 8) { row++; col = 0; rowTop = top; } else { col++; }
+          el.style.transitionDelay = `${base + row * ROW_GAP + col * ITEM_GAP}s`;
+          el.classList.add('visible');
+          io.unobserve(el);
         });
+        nextRowAt = now + base + (row + 1) * ROW_GAP;
       },
       { threshold: 0.08, rootMargin: '0px 0px -40px 0px' }
     );

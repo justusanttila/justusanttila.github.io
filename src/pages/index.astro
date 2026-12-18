@@ -399,14 +399,14 @@ const hasShowreel = Boolean(showreel.id);
   }
 
   /* Services */
-  .service-list { border-top: 1px solid var(--line); }
+  .service-list { border-top: 1px solid var(--line-strong); }
   .service-row {
     display: grid;
-    grid-template-columns: 4rem minmax(0, 1.1fr) minmax(0, 1.4fr) auto;
+    grid-template-columns: 4rem minmax(0, 1.1fr) minmax(0, 1.4fr) 17rem; /* fixed price column keeps rows aligned */
     align-items: center;
     gap: 1.5rem;
     padding: 2rem 0;
-    border-bottom: 1px solid var(--line);
+    border-bottom: 1px solid var(--line-strong);
     color: inherit;
     transition: padding 0.5s var(--ease), background 0.5s var(--ease);
   }
@@ -414,11 +414,11 @@ const hasShowreel = Boolean(showreel.id);
   .service-row h3 { margin: 0; font-size: clamp(1.4rem, 2.6vw, 2rem); font-stretch: 90%; }
   .service-row p { margin: 0; }
   .service-num { font-size: 0.85rem; color: var(--text-dim); font-variant-numeric: tabular-nums; }
-  .service-price { font-weight: 600; color: var(--text); white-space: nowrap; }
+  .service-price { font-weight: 600; color: var(--text); white-space: nowrap; text-align: right; }
   .service-row:hover .service-price { color: var(--accent); }
   @media (max-width: 860px) {
     .service-row { grid-template-columns: 2.5rem 1fr; gap: 0.5rem 1rem; }
-    .service-row p, .service-price { grid-column: 2; }
+    .service-row p, .service-price { grid-column: 2; text-align: left; }
   }
 
   /* Why */

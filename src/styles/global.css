@@ -5,6 +5,7 @@
   --bg-raised:   #131313;
   --bg-hover:    #1b1b1b;
   --line:        rgba(255, 255, 255, 0.09);
+  --line-strong: rgba(255, 255, 255, 0.22); /* dividers between list rows */
   --text:        #f2f0ec;
   --text-muted:  #a3a09a;
   --text-dim:    #6f6c67;
@@ -267,12 +268,8 @@ a:hover { color: var(--cta); }
     opacity 0.5s linear;
 }
 .reveal.visible { opacity: 1; transform: none; }
-/* Items side by side come in one after another, left to right */
-.reveal:nth-child(2) { transition-delay: 0.2s; }
-.reveal:nth-child(3) { transition-delay: 0.4s; }
-.reveal:nth-child(4) { transition-delay: 0.6s; }
-.reveal:nth-child(5) { transition-delay: 0.8s; }
-.reveal:nth-child(6) { transition-delay: 1s; }
+/* Delays are set by the script in BaseLayout: 0.2s between rows,
+   0.07s between items side by side in one row. */
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
