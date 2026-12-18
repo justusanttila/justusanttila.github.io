@@ -3,11 +3,12 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import VideoThumb from '../components/VideoThumb.astro';
 import ProcessSteps from '../components/ProcessSteps.astro';
 import CtaBand from '../components/CtaBand.astro';
-import { getHome, getFeaturedVideos, getServices } from '../lib/content';
+import { getHome, getFeaturedVideos, getServices, getServiceLandings } from '../lib/content';
 
 const home = await getHome();
 const { clients, testimonials, showreel } = home;
 const services = await getServices();
+const landingFor = await getServiceLandings();
 const featured = (await getFeaturedVideos()).slice(0, 6);
 const homeServices = services.filter((s) => s.home);
 const hasShowreel = Boolean(showreel.id);
@@ -199,7 +200,7 @@ const hasShowreel = Boolean(showreel.id);
       </div>
       <div class="service-list">
         {homeServices.map((s, i) => (
-          <a class="service-row reveal" href={`/palvelut#${s.id}`}>
+          <a class="service-row reveal" href={landingFor.get(s.id) ?? `/palvelut#${s.id}`}>
             <span class="service-num">{String(i + 1).padStart(2, '0')}</span>
             <h3>{s.title}</h3>
             <p>{s.summary}</p>

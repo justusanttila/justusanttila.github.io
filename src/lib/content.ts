@@ -71,3 +71,10 @@ export const bestThumb = (id: string) => {
   }
   return thumbCache.get(id)!;
 };
+
+/** Service id → the landing page that sells it (/<slug>), if one does. */
+export const getServiceLandings = async () => {
+  const map = new Map<string, string>();
+  for (const l of await getLandings()) for (const id of l.services) if (!map.has(id)) map.set(id, `/${l.slug}`);
+  return map;
+};
